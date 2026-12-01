@@ -3,7 +3,7 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_Commercial_Production_(v1.9.172)-success?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_Commercial_Production_(v1.10.3)-success?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/Cloud-Google_Cloud_Platform_(GCP)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_3.5_Flash-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
@@ -16,7 +16,7 @@
 
 > 🔒 **Commercial Production Notice for Recruiters & Engineering Hiring Managers**  
 > This repository is an **Architectural Case Study & Systems Engineering Showcase** of a proprietary Vertical SaaS / ERP platform operating in live daily commercial production in **Birmingham, United Kingdom**.  
-> Designed, architected, deployed, and maintained end-to-end by **[Thiago Brandão](https://linkedin.com/in/tmuniz570)** across **163+ iterative production releases**.
+> Designed, architected, deployed, and maintained end-to-end by **[Thiago Brandão](https://linkedin.com/in/tmuniz570)** across **176+ iterative production releases**.
 
 </div>
 
@@ -36,8 +36,9 @@ This platform is a **custom-engineered, full-stack Enterprise Resource Planning 
 | **Live GPS Telematics** | **300+ Cloud Trackers Audited** | Rewire GPSLive REST v1 full device catalog, 12V/backup voltage telemetry, Yard Geofencing & LPR/GPS mute, Recovery Watch (stolen-bike tracking), anti-tamper/SORN alerts & CSV/PDF reporting |
 | **Internal API Latency & SQL** | **Zero N+1 (16 queries on 50 contracts)** | Batch V5C/transfer cycle preloading, SQLAlchemy `selectinload`/`joinedload` eager loading, calibrated `pool_size=4, max_overflow=4`, composite B-tree indexes, and 07:45 AM RAM warm-up |
 | **Edge IoT Gatekeeper Latency** | **<15ms Edge Push Streaming** | Hikvision ISAPI `alertStream` continuous socket, offline FIFO queue, and Windows System Tray daemon |
-| **Production Maturity** | **v1.9.172 (172+ Releases)** | Domain-driven modular architecture (11 Flask Blueprints), B2B corporate accounts, mandatory Pre-Delivery Compliance, hardened UK GDPR/security controls, real-time SQL performance tuning, and zero-downtime Git Hook CI/CD to GCP (`systemd` + Gunicorn) |
-| **Automated Test Coverage** | **67 Test Suites** | Isolated ephemeral DB runner (`run_tests.py`) with mocked AI/WhatsApp/Telematics gateways (Zero-Token CI testing) |
+| **Production Maturity** | **v1.10.3 (176+ Releases)** | Domain-driven modular architecture (12 Flask Blueprints), White-Label Multi-Tenant SaaS engine (`TenantSettings`, 6 feature flags, dynamic PWA `/manifest.json`), containerized multi-instance Docker/Caddy/Evolution packaging, Inspection A4 PDF dossiers, B2B corporate accounts, mandatory Pre-Delivery Compliance, hardened UK GDPR/security controls, real-time SQL performance tuning, and zero-downtime Git Hook CI/CD to GCP (`systemd` + Gunicorn) |
+| **Multi-Tenant SaaS Packaging** | **Isolated Single-Tenant Containers** | Non-root Gunicorn + PostgreSQL 16 + optional Caddy 2 auto-HTTPS & Evolution WhatsApp profiles + tier CLI provisioning (`starter` / `pro` / `enterprise`) |
+| **Automated Test Coverage** | **70 Test Suites (375+ Tests)** | Isolated ephemeral DB runner (`run_tests.py`) with mocked AI/WhatsApp/Telematics gateways (Zero-Token CI testing) |
 | **Media Bandwidth Savings** | **~85% Payload Reduction** | Client-side HTML5 Canvas + Web Worker conversion to WebP prior to mobile 4G/5G upload |
 | **AI Copilot Architecture** | **6+1 Multi-Turn Agent** | 12 specialized tools, AST-sandboxed Text-to-SQL (`SELECT`/`WITH`), Multimodal Vision OCR, and PII masking |
 | **System Availability** | **99.9% Production Uptime** | Multi-worker Gunicorn WSGI, POSIX `fcntl.flock` concurrency locks, and automated nightly `pg_dump` backups |
@@ -286,7 +287,7 @@ sequenceDiagram
 ### Case Study 9: Domain-Driven Blueprint Modularization, Zero-Trust Security Hardening & 3-Layer Infrastructure Observability
 * **The Challenge:** As the ERP scaled past 130+ commercial releases, the core routing layer grew to over 13,000 lines, increasing cognitive load. Simultaneously, enterprise UK GDPR audits required strict guarantees around credential encryption at rest, protection against disguised malicious uploads (e.g., SVG/HTML XSS or executables renamed as `.jpg`/`.pdf`), deterministic retention limits for ANPR camera logs, and proactive server disk space alerting before storage exhaustion could impact PostgreSQL or vehicle check-in uploads.
 * **The Architectural Solution:**
-  1. **Domain-Driven Modularization (11 Flask Blueprints, -73% Core Footprint)**: Decoupled the application into 11 cohesive domain Blueprints (`contratos_api`, `financeiro_api`, `motos_api`, `clientes_api`, `vistorias_api`, `trackers_api`, `claims_api`, `usuarios_api`, `whatsapp_api`, `ai_api`, and `lpr_api`), reducing `app.py` by **73%** (from 13,194 to 3,591 lines) while preserving 100% URL and frontend backward compatibility.
+  1. **Domain-Driven Modularization (12 Flask Blueprints, -73% Core Footprint)**: Decoupled the application into 12 cohesive domain Blueprints (`contratos_api`, `financeiro_api`, `motos_api`, `clientes_api`, `vistorias_api`, `trackers_api`, `claims_api`, `usuarios_api`, `whatsapp_api`, `ai_api`, `lpr_api`, and `tenant_api`), reducing `app.py` by **73%** (from 13,194 to 3,591 lines) while preserving 100% URL and frontend backward compatibility.
   2. **API Key Encryption at Rest (`enc:v1:`) & Alias-Proof SQL GDPR Masking**: External API keys (`AIChatSetting.api_key` and `WhatsAppSetting.api_key`) are encrypted at rest via an HMAC-SHA256 CTR stream cipher derived from `SECRET_KEY`. In the AI Copilot's `tool_execute_readonly_sql`, enforced module-level RBAC, blocked sensitive columns/functions (`password_hash`, `api_key`, `token_assinatura_*`, `pg_read_file`, `pg_sleep`), and implemented alias-proof (`AS`) + value-pattern UK GDPR PII masking.
   3. **Global Upload Magic-Bytes Inspection & Sliding-Window Rate Limiting**: Added global `@app.before_request` binary signature inspection (`is_safe_file_content`) blocking HTML/SVG/JS/PHP/PE/ELF/ZIP payloads disguised as images or PDFs, alongside thread-safe sliding-window rate limiting (`HTTP 429`) on `/assinar/<token>` and AI/OCR endpoints.
   4. **3-Layer Server Disk Observability & Automated GDPR Retention**: Built a `<5ms` `/api/health` telemetry endpoint (`SELECT 1` + `shutil.disk_usage`), an automatic Admin Dashboard warning banner when disk usage reaches $\ge 85\%$, and a 07:45 AM WhatsApp alert directly to the system architect's personal phone—paired with fixed UK GDPR daily 06:00 AM purges (30 days for ANPR `lpr_leituras`, 30 days for AI sessions, and 180 days for `whatsapp_logs`) and `prune_old_backups(keep=3)`.
@@ -296,7 +297,7 @@ sequenceDiagram
 ### Case Study 10: Executive Customer Dossier (A4 Compliance Report), Real-Time Fleet Matching & Zero-Trust Media Delivery
 * **The Challenge:** Front-desk staff creating new rental or hire-purchase contracts frequently struggled with incomplete customer background intelligence: previous unpaid traffic fines (PCNs) on older agreements, uncollected deposit deductions, or missing DVLA licences. Concurrently, browser security sandboxing (`Content-Security-Policy: sandbox`) unintentionally blocked native browser PDF plugins on Apple iOS Safari and desktop Chrome, while staff on mobile devices lacked an immediate way to download high-resolution insurance certificates and fitting photos.
 * **The Architectural Solution:**
-  1. **Executive Customer Dossier & Compliance Background Report ("Capivara do Cliente" — `/clientes/<id>/resumo-pdf`)**: Engineered a standalone, high-fidelity A4 printable compliance report synthesizing customer KYC profiles, DVLA driving licence checks, CBT certifications, historical and active contracts, outstanding PCN traffic liabilities, overdue balances, and internal staff notes. Powered by `print_pdf_engine.js` with instant binary PDF download and iOS AirPrint.
+  1. **Executive Customer Dossier & Vehicle Inspection A4 PDF Reports (`/clientes/<id>/resumo-pdf`, `/vistorias/<id>/pdf`, `/vistorias/contrato/<id>/pdf`)**: Engineered standalone, high-fidelity A4 printable compliance reports synthesizing customer KYC profiles, DVLA driving licence checks, CBT certifications, historical and active contracts, outstanding PCN traffic liabilities, overdue balances, and internal staff notes—alongside individual and consolidated contract Vehicle Inspection photo dossiers with odometer mileage calculations and progressive-enhancement linked-damage-charges toggles. Powered by `print_pdf_engine.js` with instant binary PDF download and iOS AirPrint.
   2. **Real-Time Fleet & Customer Matching Wizard (`/contratos/novo`)**: Added dynamic omni-search filtering with instantaneous visual preview cards (`#clienteSelectedCard` and `#motoSelectedCard`). Operators verify customer notes, licence previews, vehicle specs (UK BS AU 145e plate, MOT/Tax status, GPS tracker serial, V5C logbook status, and internal workshop bike notes) before agreement generation.
   3. **Universal Document Download Action (`?download=1`) & Hybrid Lightbox**: Implemented `Content-Disposition: attachment` query support across all authenticated static routes, enabling 1-click downloads for PDFs, photos, and inspection assets across iOS Safari and desktop browsers. Configured adaptive CSP headers (`default-src 'self' blob: data:` for PDFs; strict `sandbox` for images) ensuring seamless native PDF rendering in modal iframes (`#lightboxPdfFrame`).
   4. **Hardware Telematics Lifecycle & Granular Photo Purge (`DELETE /api/trackers/<id>/fotos`)**: RESTful endpoint for individual tracker installation and IMEI sticker photo deletion, with physical file disk cleanup, `TrackerHistory` forensic auditing, and inline photo controls across both vehicle management and inventory tracker modals.
@@ -313,11 +314,20 @@ sequenceDiagram
 
 ---
 
+### Case Study 12: White-Label Multi-Tenant SaaS Engine, Active Feature Flags & Containerized Instance Provisioning (`v1.10.0–v1.10.3`)
+* **The Challenge:** Scaling a live single-dealership commercial ERP into a repeatable, sellable Vertical SaaS product for multiple independent UK dealerships without leaking branding, legal entities, credentials, or operational data across customers, while enforcing tiered subscription capabilities (`Starter`, `Pro`, `Enterprise`).
+* **The Architectural Solution:**
+  1. **Database-Driven White-Label Engine (`TenantSettings`, `tenant_service.py`, `tenant_api.py`)**: Centralized store identity, operational contacts, yard geofences, and per-entity legal signatures (`Company.url_assinatura`) in PostgreSQL with a 60s TTL cache. Implemented conditional single-entity vs multi-entity UI rendering, Root-Admin asset uploads (`POST /api/tenant/upload-asset` validated via `PIL.Image.verify()`), and a dynamic white-label PWA manifest (`GET /manifest.json`).
+  2. **Full-Stack Feature Flag Enforcement (`@require_feature` & `is_feature_enabled`)**: Enforced 6 modular plan toggles (`Claims`, `LPR/ANPR`, `GPS Telematics`, `WhatsApp Automation`, `AI Copilot`, and `Installment Sales`) symmetrically across backend Blueprints (`HTTP 403`/`404` when disabled) and frontend navigation/views.
+  3. **Multi-Instance Docker Packaging & Tiered CLI Provisioning (`Dockerfile`, `docker-compose.yml`, `scripts/init_new_tenant.py`)**: Built an isolated per-tenant container stack (non-root Python 3.11 Gunicorn, private PostgreSQL 16, optional `proxy` Caddy 2 auto-HTTPS and `whatsapp` Evolution API + Redis profiles) with 2-layer secret and data isolation (dedicated `.env` + dedicated DB per store) and a cold-boot provisioning CLI (`starter` / `pro` / `enterprise` + `--with-demo-data` + active-contract deletion guard).
+
+---
+
 ## 🧪 4. Engineering Quality, Testing & Zero-Downtime CI/CD
 
-* **65 Deterministic Automated Test Suites (`run_tests.py` & `tests/`)**:
-  * **Ephemeral Database Test Isolation (`run_tests.py`)**: Clones the local database using SQLite's native atomic backup API (`src.backup(dst)`) into an isolated `FFMOTORS_TEST_DB` instance before running all 65 suites, guaranteeing zero side effects on local development data.
-  * Comprehensive coverage across financial ledger math, partial payment reversals, contract numbering, remote e-signature state machines, Rewire GPSLive telematics, Dashboard & LPR reception gate triage (`test_rewire.py`, `test_lpr_webhook.py`), WhatsApp anti-ban retry loops, audit log forensic extraction, and AI Copilot security.
+* **70 Deterministic Automated Test Suites (`375+ Tests`, `run_tests.py` & `tests/`)**:
+  * **Ephemeral Database Test Isolation (`run_tests.py`)**: Clones the local database using SQLite's native atomic backup API (`src.backup(dst)`) into an isolated `FFMOTORS_TEST_DB` instance before running all 70 suites, guaranteeing zero side effects on local development data.
+  * Comprehensive coverage across financial ledger math, partial payment reversals, contract numbering, remote e-signature state machines, white-label tenant isolation, feature flags, Docker/Compose provisioning, Inspection A4 PDF dossiers, Rewire GPSLive telematics, Dashboard & LPR reception gate triage (`test_rewire.py`, `test_lpr_webhook.py`), WhatsApp anti-ban retry loops, audit log forensic extraction, and AI Copilot security.
   * **Zero-Token AI Test Isolation**: Routine unit tests (`test_ai_consultant.py`, `test_ai_copilot.py`) mock `urllib.request.urlopen` and `call_gemini_api` via `unittest.mock.patch`, validating Text-to-SQL AST sandboxing, PostgreSQL `timedelta` serialization, HTTP 503 auto-retry backoff, and 6+1 multi-turn synthesis in `<5 seconds` with **zero live API token cost**.
 * **Production Safety & Disaster Recovery**:
   * **Git Hook CI/CD**: Pushing to the `production` remote triggers an automated server-side hook that synchronizes the working tree to `/var/www/ffmotors` and gracefully restarts the `systemd` Gunicorn service.
@@ -331,8 +341,8 @@ sequenceDiagram
 | :--- | :--- |
 | **Backend & API** | Python 3.10+, Flask 3.0, SQLAlchemy 2.0, Flask-Login, Werkzeug Security, RESTful JSON APIs |
 | **AI & Data Science** | Google Gemini 3.5 Flash (`generativelanguage` REST API), Function Calling, Text-to-SQL AST Sandbox, Multimodal Vision OCR |
-| **Database & Caching** | PostgreSQL 14 (Production Connection Pool + Warm-Up Worker), SQLite 3 (Local Dev WAL Mode), B-Tree Composite Indexing |
-| **Cloud & Infrastructure** | Google Cloud Platform (GCP Compute Engine, Ubuntu 22.04 LTS Kernel 6.8), Docker, `systemd`, Gunicorn WSGI, POSIX `fcntl` |
+| **Database & Caching** | PostgreSQL 14 / 16 (Production Connection Pool + Warm-Up Worker), SQLite 3 (Local Dev WAL Mode), B-Tree Composite Indexing |
+| **Cloud & Infrastructure** | Google Cloud Platform (GCP Compute Engine, Ubuntu 22.04 LTS Kernel 6.8), Docker Compose, Caddy 2 (Auto-HTTPS), `systemd`, Gunicorn WSGI, POSIX `fcntl` |
 | **Edge & Networking** | Cloudflare DNS/Proxy, Nginx Reverse Proxy (TLS 1.3, Scanner Shield, `.env`/`.git` 403 Armor, Security Headers) |
 | **Messaging & Automation** | APScheduler Background Daemon, Evolution API v2 (Baileys WebSocket), Spintax & Anti-Ban Jitter Engine |
 | **Frontend & Mobile PWA** | Vanilla ES6+ JavaScript, Custom Dark Glassmorphism UI (`75vw` Adaptive Drawer), HTML5 Canvas Touch Signatures, Client-Side WebP Compression, Service Worker PWA |
