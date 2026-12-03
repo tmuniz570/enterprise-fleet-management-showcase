@@ -3,20 +3,20 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_Commercial_Production_(v1.11.0)-success?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_Commercial_Production_(v1.12.0)-success?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/Cloud-Google_Cloud_Platform_(GCP)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_3.5_Flash-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.0_(WSGI)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Nginx](https://img.shields.io/badge/Nginx-Edge_Security_%26_TLS_1.3-009639?style=for-the-badge&logo=nginx&logoColor=white)](#)
-[![UK Compliance](https://img.shields.io/badge/UK_Law-DVLA_%7C_MOT_%7C_askMID_%7C_eIDAS_%7C_GDPR-0A3161?style=for-the-badge)](#)
+[![UK Compliance](https://img.shields.io/badge/UK_Law-DVLA_%7C_DVSA_%7C_MOT_%7C_askMID_%7C_eIDAS_%7C_GDPR-0A3161?style=for-the-badge)](#)
 
 <br/>
 
 > 🔒 **Commercial Production Notice for Recruiters & Engineering Hiring Managers**  
 > This repository is an **Architectural Case Study & Systems Engineering Showcase** of a proprietary Vertical SaaS / ERP platform operating in live daily commercial production in **Birmingham, United Kingdom**.  
-> Designed, architected, deployed, and maintained end-to-end by **[Thiago Brandão](https://linkedin.com/in/tmuniz570)** across **177+ iterative production releases**.
+> Designed, architected, deployed, and maintained end-to-end by **[Thiago Brandão](https://linkedin.com/in/tmuniz570)** across **190+ iterative production releases**.
 
 </div>
 
@@ -34,14 +34,14 @@ This platform is a **custom-engineered, full-stack Enterprise Resource Planning 
 | :--- | :--- | :--- |
 | **Active Commercial Scale** | **200+ Fleet Vehicles** | Real-time lifecycle tracking (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) |
 | **Live GPS Telematics** | **300+ Cloud Trackers Audited** | Rewire GPSLive REST v1 full device catalog, 12V/backup voltage telemetry, Yard Geofencing & LPR/GPS mute, Recovery Watch (stolen-bike tracking), anti-tamper/SORN alerts & CSV/PDF reporting |
-| **UK DVLA VES Integration** | **Nightly Fleet + Sold Audit** | Official GOV.UK API lookup (15m TTL cache), Direct Debit `Untaxed` detection, **V5C Antifraud & Purchase Radar**, `<3y` MOT-exempt estimation & automated `Sold` bike pre-MOT outreach |
+| **UK GOV.UK DVLA + DVSA** | **Nightly Fleet + Sold Audit** | Unified DVLA VES + OAuth2 DVSA MOT History APIs (15m TTL cache), authoritative MOT expiry & exact `<3y` due dates, commercial model mapper, **Recall & Anti-Clocking Radar**, **V5C Antifraud**, Direct Debit `Untaxed` detection & 2-stage (`30d` + `7d`) WhatsApp MOT outreach |
 | **Internal API Latency & SQL** | **Zero N+1 (16 queries on 50 contracts)** | Batch V5C/transfer cycle preloading, SQLAlchemy `selectinload`/`joinedload` eager loading, calibrated `pool_size=4, max_overflow=4`, composite B-tree indexes, and 07:45 AM RAM warm-up |
 | **Edge IoT Gatekeeper Latency** | **<15ms Edge Push Streaming** | Hikvision ISAPI `alertStream` continuous socket, offline FIFO queue, and Windows System Tray daemon |
-| **Production Maturity** | **v1.11.0 (177+ Releases)** | Domain-driven modular architecture (13 Flask Blueprints), White-Label Multi-Tenant SaaS engine (`TenantSettings`, 7 module toggles, dynamic PWA `/manifest.json`), UK DVLA VES API sync & V5C Radar, containerized multi-instance Docker/Caddy/Evolution packaging, Inspection A4 PDF dossiers, B2B corporate accounts, mandatory Pre-Delivery Compliance, hardened UK GDPR/security controls, and zero-downtime Git Hook CI/CD to GCP (`systemd` + Gunicorn) |
+| **Production Maturity** | **v1.12.0 (190+ Releases)** | Domain-driven modular architecture (13 Flask Blueprints), White-Label Multi-Tenant SaaS engine (`TenantSettings`, 7 module toggles, dynamic PWA `/manifest.json`), unified UK DVLA VES + DVSA MOT History sync with multi-worker atomic fleet sync telemetry, iPhone horizontal anti-overflow mobile armor (`minmax(0,1fr)` / `overflow-x: clip`), enriched `Before -> After` Activity Logs, containerized multi-instance Docker/Caddy/Evolution packaging, Inspection A4 PDF dossiers, B2B corporate accounts, mandatory Pre-Delivery Compliance, hardened UK GDPR/security controls, and zero-downtime Git Hook CI/CD to GCP (`systemd` + Gunicorn) |
 | **Multi-Tenant SaaS Packaging** | **Isolated Single-Tenant Containers** | Non-root Gunicorn + PostgreSQL 16 + optional Caddy 2 auto-HTTPS & Evolution WhatsApp profiles + all-inclusive (`full`) CLI provisioning |
-| **Automated Test Coverage** | **71 Test Suites (380+ Tests)** | Isolated ephemeral DB runner (`run_tests.py`) with mocked DVLA/AI/WhatsApp/Telematics gateways (Zero-Token CI testing) |
+| **Automated Test Coverage** | **71 Test Suites (385+ Tests)** | Isolated ephemeral DB runner (`run_tests.py`) with mocked DVLA/DVSA/AI/WhatsApp/Telematics gateways (Zero-Token CI testing) |
 | **Media Bandwidth Savings** | **~85% Payload Reduction** | Client-side HTML5 Canvas + Web Worker conversion to WebP prior to mobile 4G/5G upload |
-| **AI Copilot Architecture** | **6+1 Multi-Turn Agent** | 13 specialized tools (incl. live DVLA lookup), AST-sandboxed Text-to-SQL (`SELECT`/`WITH`), Multimodal Vision OCR, and PII masking |
+| **AI Copilot Architecture** | **6+1 Multi-Turn Agent** | 13 specialized tools (incl. live DVLA + DVSA lookup), AST-sandboxed Text-to-SQL (`SELECT`/`WITH`), Multimodal Vision OCR, 8192-token anti-truncation continuation & PII masking |
 | **System Availability** | **99.9% Production Uptime** | Multi-worker Gunicorn WSGI, POSIX `fcntl.flock` concurrency locks, and automated nightly `pg_dump` backups |
 
 ---
@@ -71,7 +71,7 @@ flowchart TD
     subgraph AppLayer ["⚙️ Application & Autonomous Worker Layer"]
         C1["Gunicorn Multi-Worker WSGI Server"]
         C2["Flask 3.0 Core ERP & FinTech Ledger Engine"]
-        C3["APScheduler Autonomous Daemon (01:00 / 07:45 / 08:00 / 09:00 UK)"]
+        C3["APScheduler Autonomous Daemon (01:00 / 04:30 / 07:45 / 08:00 / 08:30 / 09:00 UK)"]
         C4["POSIX fcntl.flock & DB JobExecutionLock Shield"]
         C5["Granular RBAC & B-Tree Forensic Audit Interceptor"]
     end
@@ -88,6 +88,7 @@ flowchart TD
         D2["Anti-Ban Jitter, Spintax & Live Socket Ping Verifier"]
         D3["Remote Cryptographic e-Signature Portal (/assinar/<token>)"]
         D4["Rewire GPSLive Cloud Telematics REST API (300+ Trackers)"]
+        D5["UK GOV.UK APIs (DVLA VES + OAuth2 DVSA MOT History)"]
     end
 
     subgraph StorageLayer ["🗄️ Persistence & Document Vault"]
@@ -110,6 +111,7 @@ flowchart TD
     C3 --> D2 --> D1
     C2 --> D3 --> E1
     C2 & C3 --> D4
+    C2 & C3 --> D5
     C3 --> E3 --> E1 & E2
 ```
 
@@ -120,10 +122,10 @@ flowchart TD
 ### Case Study 1: Autonomous Executive AI Copilot — Multi-Turn Text-to-SQL, Multimodal OCR & Zero-Trust GDPR Governance
 * **The Challenge:** Dealership executives needed instant answers to complex, ad-hoc cross-domain questions (e.g., *"Which customer has the worst payment behaviour across active contracts?"*, *"Does vehicle GV24KHY have valid insurance uploaded, and when does the policy expire?"*, or *"List all Forza 350 contracts with pre-delivery compliance gaps"*). Static dashboard charts could not anticipate every operational query, while raw LLM database access posed severe security, PII leakage, and hallucination risks.
 * **The Architectural Solution:** Engineered an in-house **Multi-Turn AI Agent (`ai_service.py`)** powered by **Google Gemini 3.5 Flash (`gemini-3.5-flash`)**:
-  1. **13 Specialized Domain Tools + Read-Only Text-to-SQL Sandbox (`tool_execute_readonly_sql`)**: Combines high-level domain tools (360° Customer Dossier, Pre-Delivery Compliance Calculator, Claims & Referral Tracker, Fleet/V5C/GPS Inspector, live UK DVLA VES lookup `consultar_dvla_ao_vivo`) with a strict ANSI SQL execution engine. The SQL sandbox enforces `SELECT` / `WITH` (CTEs) only, blocks all DML/DDL keywords (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `TRUNCATE`, `GRANT`, etc.) via word-boundary regex, forbids stacked queries (`;`), blocks credential columns (`senha_hash`), injects `LIMIT 100`, and normalizes PostgreSQL `INTERVAL` (`datetime.timedelta`), `Decimal`, `UUID`, and `date` types for lossless JSON serialization.
+  1. **13 Specialized Domain Tools + Read-Only Text-to-SQL Sandbox (`tool_execute_readonly_sql`)**: Combines high-level domain tools (360° Customer Dossier, Pre-Delivery Compliance Calculator, Claims & Referral Tracker, Fleet/V5C/GPS Inspector, live unified UK DVLA VES + DVSA MOT History lookup `consultar_dvla_ao_vivo`) with a strict ANSI SQL execution engine. The SQL sandbox enforces `SELECT` / `WITH` (CTEs) only, blocks all DML/DDL keywords (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `TRUNCATE`, `GRANT`, etc.) via word-boundary regex, forbids stacked queries (`;`), blocks credential columns (`senha_hash`), injects `LIMIT 100`, and normalizes PostgreSQL `INTERVAL` (`datetime.timedelta`), `Decimal`, `UUID`, and `date` types for lossless JSON serialization.
   2. **6+1 Multi-Turn Chaining & Final Synthesis Pass**: Supports up to **6 consecutive tool-calling turns** so the agent can introspect schema metadata (`DB_SCHEMA_METADATA`), execute exploratory SQL queries, cross-reference document attachments, and—if all 6 turns are spent gathering data—automatically trigger a **7th synthesis pass (`tools=None`)** to guarantee a structured executive response.
   3. **Multimodal Vision OCR (`ler_conteudo_documento`)**: Reads uploaded PDFs and WebP images directly from disk into Base64 `inlineData` payloads, enabling the AI to visually inspect insurance certificates (`url_seguro`), V5C logbooks, and driving licences to verify policy numbers and expiry dates in real time.
-  4. **Resilience & Cost Governance**: Features automatic exponential backoff retry (`max_retries=2`) on transient `HTTP 503/429` upstream spikes, automatic UK GDPR PII masking (`mask_phone`, `mask_email`, `mask_address`), Root-only configuration locks (`HTTP 403` for non-root admins), a shared organizational cap of **150 queries/day**, and real-time USD token accounting (`$0.075/1M` input, `$0.300/1M` output).
+  4. **Resilience, Anti-Truncation Thinking-Token Shield & Cost Governance**: Raises `maxOutputTokens` to `8192` with a `45s` timeout, explicitly strips internal Gemini `thought: True` reasoning blocks (`_extract_visible_text`), and executes an automatic single-turn continuation pass if `finishReason == 'MAX_TOKENS'` so reasoning tokens never silently clip user responses. Also includes automatic exponential backoff retry (`max_retries=2`) on transient `HTTP 503/429` spikes, UK GDPR PII masking (`mask_phone`, `mask_email`, `mask_address`), Root-only configuration locks (`HTTP 403` for non-root admins), a shared organizational cap of **150 queries/day**, and real-time USD token accounting (`$0.075/1M` input, `$0.300/1M` output).
 
 ```mermaid
 sequenceDiagram
@@ -137,7 +139,7 @@ sequenceDiagram
 
     Exec->>UI: "Is GV24KHY a good payer and is their insurance valid?"
     UI->>API: POST /api/ai/chat (CSRF + RBAC + Daily Quota Check)
-    API->>LLM: Turn 1: Prompt + System Rules + 12 Tool Declarations
+    API->>LLM: Turn 1: Prompt + System Rules + 13 Tool Declarations
     LLM-->>API: functionCall: executar_consulta_sql (Join Contracts + Ledger)
     API->>SQL: Validate AST/Regex (SELECT only, mask PII, normalize timedelta)
     SQL-->>API: JSON Ledger Rows (On-time vs Overdue Aging)
@@ -178,7 +180,7 @@ flowchart LR
   * **Live Socket Ping Verification (`check_evolution_connection`)**: Bypassed naive status endpoints by combining `/instance/fetchInstances` timestamp comparison (`updatedAt > disconnectionAt`) with a **live WhatsApp network socket ping** (`/chat/whatsappNumbers/{instance}`) against a known UK control number (`+44 7736 569665`). The UI only displays `Online` when the live Baileys socket confirms real-time WhatsApp network reachability.
   * **Resilient Auto-Retry with Backoff (`dispatch_whatsapp_message`)**: Built a multi-attempt retry loop (`max_retries=2`, sleeping `3.0s` then `5.0s`) that automatically recovers from transient Baileys socket drops (`HTTP 500/502/503/504`, `Connection Closed`, `SessionError`, `RemoteDisconnected`) while failing fast on permanent errors (`401`, `422`).
   * **3-Tier Silencing Hierarchy (`is_transaction_reminder_paused`)**: Operators can snooze individual ledger charges (`+3`, `+7`, `+14 days`, or permanent mute), silence a specific contract, or mute a VIP customer globally.
-  * **UK Legal Safe-Harbor Templates**: Automated templates (`due_today`, `overdue_d1`, `overdue_d2`, `overdue_3plus`, `mot_30d`, and internal `deposit_hold_14d` quarantine alerts) enforce **Title Case full-name greetings**, **zero bank account details in chat** (preventing phishing liability), a payment-disregard safe-harbor clause, official landline support (`0121 492 0697`), and statutory citations (*Section 47 of the Road Traffic Act 1988* for MOT compliance).
+  * **UK Legal Safe-Harbor Templates**: Automated templates (`due_today`, `overdue_d1`, `overdue_d2`, `overdue_3plus`, 2-stage MOT outreach via `mot_30d` + final 7-day `mot_7d` for active rentals, instalments & sold bikes, and internal `deposit_hold_14d` quarantine alerts) enforce **Title Case full-name greetings**, **zero bank account details in chat** (preventing phishing liability), a payment-disregard safe-harbor clause, official landline support (`0121 492 0697`), and statutory citations (*Section 47 of the Road Traffic Act 1988* for MOT compliance).
 
 ---
 
@@ -324,20 +326,20 @@ sequenceDiagram
 
 ---
 
-### Case Study 13: Official UK DVLA Vehicle Enquiry Service (VES) API — Nightly Fleet & Sold-Bike MOT Sync, Direct Debit Untaxed Detection & V5C Antifraud Radar (`v1.11.0`)
-* **The Challenge:** Fleet staff manually typed UK Road Tax, SORN, and MOT expiry dates by copying plates into external GOV.UK web forms—creating human typos, stale MOT dates after renewals, blind spots when customer/company Road Tax Direct Debits were cancelled mid-term, missed V5C logbook fraud (`V62` applications by external parties on financed/rented bikes), and missed workshop revenue from past buyers whose annual MOT was coming due.
+### Case Study 13: Unified UK GOV.UK Dual-API Architecture (DVLA VES + OAuth2 DVSA MOT History) — Sovereign MOT Dates, Recall & Anti-Clocking Radar, Commercial Model Mapper & Multi-Worker Sync (`v1.11.0–v1.12.0`)
+* **The Challenge:** Fleet staff previously typed UK Road Tax, SORN, and MOT expiry dates manually from external GOV.UK pages, causing typos, stale MOT expiries after renewals, blind spots when Road Tax Direct Debits failed, missed V5C logbook fraud (`V62` applications on financed/rented bikes), and inaccurate `<3-year` MOT-exempt renewal estimates. Additionally, DVLA VES alone lacks odometer history, advisories, manufacturer recalls, and exact `<3-year` `motTestDueDate` dates—while technical DVSA model strings (e.g., `HONDA ANC` or `YAMAHA GPD125-A`) confuse counter staff accustomed to commercial dealership names (`Honda SH Mode`, `Yamaha Nmax`), and multi-worker Gunicorn deployments require atomic fleet-sync state sharing across processes.
 * **The Architectural Solution:**
-  1. **Live GOV.UK VES Client (`dvla_service.py`, `dvla_api.py`)**: Integrated the official DVLA Vehicle Enquiry Service REST API (`DVLA_API_KEY` strictly via environment, zero secrets in repo/backups) with a thread-safe 15-minute TTL cache, `<3y` MOT-exempt bike handling (`No details held by DVLA` -> `estimated_first_mot_due` without overwriting valid MOT dates), 1-click new-bike form auto-fill (`/motos/nova`), live pre-delivery verification inside contract release checks, on-demand external LPR visitor lookups, and a 13th AI Copilot tool (`consultar_dvla_ao_vivo`).
-  2. **Rate-Limited Nightly Sync (`04:30 AM` Europe/London) Covering Active Fleet + `Sold` Bikes**: Synchronizes active inventory and previously `Sold` bikes (`0.6s` pacing + HTTP `429` retry, excluding only `Pound`) so sold motorcycles retain accurate live `vencimento_mot` and `tax_sorn` status—automatically feeding the `08:30 AM` WhatsApp courtesy campaign that invites past buyers back to the workshop before their MOT expires, while suppressing operational noise on sold assets.
-  3. **Direct Debit `Untaxed` Surprises & V5C Emission Radar (`dateOfLastV5CIssued`)**: Surfaces live `Untaxed` bikes on `/motos`, the Dashboard, and consolidated Admin WhatsApp alerts even before local expiry dates lapse; detects unexpected V5C re-issuances on active Rented/unpaid Financed agreements (`UNEXPECTED_V5C_CHANGE`) as well as incoming V5C issuance after used-bike purchases (`PURCHASE_V5C_ISSUED`) with RBAC-gated Admin acknowledgement.
+  1. **Unified Dual-API Engine (`dvla_service.py`, `dvsa_service.py`, `dvla_api.py`)**: Combines the DVLA Vehicle Enquiry Service REST API (`DVLA_API_KEY`) with the official **OAuth2 `client_credentials` DVSA MOT History API** (`DVSA_CLIENT_ID`, `DVSA_CLIENT_SECRET`, `DVSA_API_KEY`, `DVSA_SCOPE_URL`, `DVSA_TOKEN_URL`, strictly via `.env` and excluded from Git/backups), backed by preventive token refresh, transparent `HTTP 401` token retry, HTTP `429` backoff, and a 15-minute TTL cache. Through `merge_dvla_and_dvsa` / `query_govuk_vehicle`, **DVSA is authoritative for MOT expiry** (`expiryDate` of latest `PASSED` test or exact `<3y` `motTestDueDate`) and exact 1st registration (`registrationDate`, `DD/MM/YYYY`), while DVLA VES supplies Road Tax, SORN, Export, colour, and V5C logbook dates—exposing live results across `/motos/nova`, pre-delivery checks, external LPR lookups, and the AI Copilot's `consultar_dvla_ao_vivo` tool.
+  2. **Technical-to-Commercial UK Model Mapper, Workshop Advisories, Recall & Anti-Clocking Radar**: Added `map_uk_moto_commercial_model` to translate known UK technical model codes into standardized fleet commercial names during new-bike registration without overwriting existing fleet inventory names or polluting fields with unknown codes. Inside the shared vehicle modal (`🇬🇧 GOV.UK Status (DVLA + DVSA)`), operators see exact `1st Reg`, DVSA model code, odometer history, a collapsible `<details>` accordion of past MOT tests and workshop advisories/defects, automatic **Manufacturer Recall (`hasOutstandingRecall`)** badges, and **Odometer Anti-Clocking (`mileage_anomalies`)** alerts whenever MOT readings drop or fall below customer-declared mileage.
+  3. **Cross-Worker Gunicorn Fleet Sync (`04:30 AM`), Placeholder Skip, 2-Stage MOT Outreach & Forensic Activity Log**: Persisted fleet sync progress atomically across Gunicorn workers via JSON file state (`tempfile.gettempdir()`, scoped by DB URI hash with auto-recovery) so UI polling stays consistent across page reloads. Skips internal placeholder plates (`NOPLATE`, `UNKNOWN`), logs `Before -> After` diffs alongside explicit `DVLA_NOT_FOUND` (scrap/export preservation) and `DVLA_SYNC_ERROR` entries in `AuditLog`, catches Direct Debit `Untaxed` surprises and unexpected `UNEXPECTED_V5C_CHANGE` / `PURCHASE_V5C_ISSUED` V5C alerts, and drives the 2-stage (`30d` + `7d`) WhatsApp MOT reminder & `Sold`-bike workshop outreach campaigns.
 
 ---
 
 ## 🧪 4. Engineering Quality, Testing & Zero-Downtime CI/CD
 
-* **71 Deterministic Automated Test Suites (`380+ Tests`, `run_tests.py` & `tests/`)**:
+* **71 Deterministic Automated Test Suites (`385+ Tests`, `run_tests.py` & `tests/`)**:
   * **Ephemeral Database Test Isolation (`run_tests.py`)**: Clones the local database using SQLite's native atomic backup API (`src.backup(dst)`) into an isolated `FFMOTORS_TEST_DB` instance before running all 71 suites, guaranteeing zero side effects on local development data.
-  * Comprehensive coverage across financial ledger math, partial payment reversals, contract numbering, remote e-signature state machines, mocked UK DVLA VES lookup/sync/V5C radar/Sold-bike outreach (`test_dvla_integration.py`), white-label tenant isolation, module flags, Docker/Compose provisioning, Inspection A4 PDF dossiers, Rewire GPSLive telematics, Dashboard & LPR reception gate triage (`test_rewire.py`, `test_lpr_webhook.py`), WhatsApp anti-ban retry loops, audit log forensic extraction, and AI Copilot security.
+  * Comprehensive coverage across financial ledger math, partial payment reversals, contract numbering, remote e-signature state machines, mocked UK DVLA VES & OAuth2 DVSA MOT History lookup/merge/recall/anti-clocking/model-mapper/V5C radar/Sold-bike outreach (`test_dvla_integration.py`), white-label tenant isolation, module flags, Docker/Compose provisioning, Inspection A4 PDF dossiers, Rewire GPSLive telematics, Dashboard & LPR reception gate triage (`test_rewire.py`, `test_lpr_webhook.py`), WhatsApp anti-ban retry loops, audit log forensic extraction, and AI Copilot security + anti-truncation thinking-block continuation (`test_ai_copilot.py`).
   * **Zero-Token AI Test Isolation**: Routine unit tests (`test_ai_consultant.py`, `test_ai_copilot.py`) mock `urllib.request.urlopen` and `call_gemini_api` via `unittest.mock.patch`, validating Text-to-SQL AST sandboxing, PostgreSQL `timedelta` serialization, HTTP 503 auto-retry backoff, and 6+1 multi-turn synthesis in `<5 seconds` with **zero live API token cost**.
 * **Production Safety & Disaster Recovery**:
   * **Git Hook CI/CD**: Pushing to the `production` remote triggers an automated server-side hook that synchronizes the working tree to `/var/www/ffmotors` and gracefully restarts the `systemd` Gunicorn service.
@@ -349,7 +351,7 @@ sequenceDiagram
 
 | Layer | Technologies & Standards |
 | :--- | :--- |
-| **Backend & API** | Python 3.10+, Flask 3.0, SQLAlchemy 2.0, Flask-Login, Werkzeug Security, RESTful JSON APIs |
+| **Backend & API** | Python 3.10+, Flask 3.0, SQLAlchemy 2.0, Flask-Login, Werkzeug Security, RESTful JSON APIs, UK GOV.UK APIs (DVLA VES REST + OAuth2 DVSA MOT History) |
 | **AI & Data Science** | Google Gemini 3.5 Flash (`generativelanguage` REST API), Function Calling, Text-to-SQL AST Sandbox, Multimodal Vision OCR |
 | **Database & Caching** | PostgreSQL 14 / 16 (Production Connection Pool + Warm-Up Worker), SQLite 3 (Local Dev WAL Mode), B-Tree Composite Indexing |
 | **Cloud & Infrastructure** | Google Cloud Platform (GCP Compute Engine, Ubuntu 22.04 LTS Kernel 6.8), Docker Compose, Caddy 2 (Auto-HTTPS), `systemd`, Gunicorn WSGI, POSIX `fcntl` |
