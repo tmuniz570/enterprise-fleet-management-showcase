@@ -3,7 +3,7 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_Commercial_Production_(v1.15.0)-success?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_Commercial_Production_(v1.15.1)-success?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/Cloud-Google_Cloud_Platform_(GCP)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_3.5_Flash-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
@@ -37,9 +37,9 @@ This platform is a **custom-engineered, full-stack Enterprise Resource Planning 
 | **UK GOV.UK (DVLA + DVSA)** | **Nightly Fleet + Sold + LPR** | Unified DVLA VES + OAuth2 DVSA MOT History (`<3y` exact MOT due date, advisories, factory recalls, odometer anti-clocking, UK commercial model mapper), **`In Trade`** Motor Trade Stock & **`Scrap`** alert suppression, V5C Antifraud Radar & Level A/B LPR alerts |
 | **Internal API Latency & SQL** | **Zero N+1 (16 queries on 50 contracts)** | Batch V5C/transfer cycle preloading, SQLAlchemy `selectinload`/`joinedload` eager loading, calibrated `pool_size=4, max_overflow=4`, composite B-tree indexes, and 07:45 AM RAM warm-up |
 | **Edge IoT Gatekeeper Latency** | **<15ms Edge Push Streaming** | Hikvision ISAPI `alertStream` continuous socket, Level A Fleet + async Level B External Visitor GOV.UK triage (24h atomic debounce), offline FIFO queue, and Windows System Tray daemon |
-| **Production Maturity** | **v1.15.0 (185+ Releases)** | Domain-driven modular architecture (13 Flask Blueprints), White-Label Multi-Tenant SaaS engine (`TenantSettings`, 7 module toggles, dynamic PWA `/manifest.json`), Unified UK GOV.UK (DVLA VES + DVSA MOT) sync, `In Trade` & `Scrap` lifecycle governance, containerized multi-instance Docker/Caddy/Evolution packaging, Inspection A4 PDF dossiers, B2B corporate accounts, mandatory Pre-Delivery Compliance, hardened UK GDPR/security controls, and zero-downtime Git Hook CI/CD to GCP (`systemd` + Gunicorn) |
+| **Production Maturity** | **v1.15.1 (186+ Releases)** | Domain-driven modular architecture (13 Flask Blueprints), White-Label Multi-Tenant SaaS engine (`TenantSettings`, 7 module toggles, dynamic PWA `/manifest.json`), Unified UK GOV.UK (DVLA VES + DVSA MOT) sync, `In Trade` & `Scrap` lifecycle governance, containerized multi-instance Docker/Caddy/Evolution packaging, Inspection A4 PDF dossiers, B2B corporate accounts, mandatory Pre-Delivery Compliance, hardened UK GDPR/security controls, and zero-downtime Git Hook CI/CD to GCP (`systemd` + Gunicorn) |
 | **Multi-Tenant SaaS Packaging** | **Isolated Single-Tenant Containers** | Non-root Gunicorn + PostgreSQL 16 + optional Caddy 2 auto-HTTPS & Evolution WhatsApp profiles + all-inclusive (`full`) CLI provisioning |
-| **Automated Test Coverage** | **72 Test Suites (398 Tests)** | Isolated ephemeral DB runner (`run_tests.py`) with mocked GOV.UK/AI/WhatsApp/Telematics gateways (Zero-Token CI testing) |
+| **Automated Test Coverage** | **72 Test Suites (399 Tests)** | Isolated ephemeral DB runner (`run_tests.py`) with mocked GOV.UK/AI/WhatsApp/Telematics gateways (Zero-Token CI testing) |
 | **Media Bandwidth Savings** | **~85% Payload Reduction** | Client-side HTML5 Canvas + Web Worker conversion to WebP prior to mobile 4G/5G upload |
 | **AI Copilot Architecture** | **6+1 Multi-Turn Agent** | 13 specialized tools (incl. live DVLA + DVSA lookup), `8192`-token anti-truncation with auto-continuation, AST-sandboxed Text-to-SQL (`SELECT`/`WITH`), Multimodal Vision OCR, and PII masking |
 | **System Availability** | **99.9% Production Uptime** | Multi-worker Gunicorn WSGI, POSIX `fcntl.flock` concurrency locks, and automated nightly `pg_dump` backups |
@@ -335,7 +335,7 @@ sequenceDiagram
 
 ## 🧪 4. Engineering Quality, Testing & Zero-Downtime CI/CD
 
-* **72 Deterministic Automated Test Suites (`398 Tests`, `run_tests.py` & `tests/`)**:
+* **72 Deterministic Automated Test Suites (`399 Tests`, `run_tests.py` & `tests/`)**:
   * **Ephemeral Database Test Isolation (`run_tests.py`)**: Clones the local database using SQLite's native atomic backup API (`src.backup(dst)`) into an isolated `FFMOTORS_TEST_DB` instance before running all 72 suites, guaranteeing zero side effects on local development data.
   * Comprehensive coverage across financial ledger math, partial payment reversals, contract numbering, remote e-signature state machines, mocked UK GOV.UK (DVLA VES + DVSA MOT) lookup/sync/V5C radar/Sold-bike outreach (`test_dvla_integration.py`), `Scrap` & `In Trade` Dashboard compliance parity (`test_scrap_and_dashboard_compliance.py`), white-label tenant isolation, module flags, Docker/Compose provisioning, Inspection A4 PDF dossiers, Rewire GPSLive telematics, Dashboard & LPR Level A/B reception gate triage (`test_rewire.py`, `test_lpr_webhook.py`), WhatsApp anti-ban retry loops, audit log forensic extraction, and AI Copilot security (`8192`-token anti-truncation).
   * **Zero-Token AI Test Isolation**: Routine unit tests (`test_ai_consultant.py`, `test_ai_copilot.py`) mock `urllib.request.urlopen` and `call_gemini_api` via `unittest.mock.patch`, validating Text-to-SQL AST sandboxing, PostgreSQL `timedelta` serialization, HTTP 503 auto-retry backoff, and 6+1 multi-turn synthesis in `<5 seconds` with **zero live API token cost**.
