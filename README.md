@@ -3,14 +3,14 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.16.11)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.17.4)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.1_(13_Blueprints)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_%2F_16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Security](https://img.shields.io/badge/Security-UK_GDPR_%7C_eIDAS_%7C_AES--256-0A3161?style=for-the-badge)](#)
-[![Tests](https://img.shields.io/badge/Tests-75_Suites_%7C_436_Passed-22C55E?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/Tests-75_Suites_%7C_430_Passed-22C55E?style=for-the-badge)](#)
 
 <br/>
 
@@ -28,18 +28,18 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.16.11`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.17.4`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
 | **Live Commercial Fleet** | **198 Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade` & `Scrap` governance |
 | **Cloud GPS Telematics** | **300+ Trackers Audited** | Rewire GPSLive REST v1 integration, 12V/backup voltage diagnostics, 120m Yard Geofences, Stolen Recovery Watch & subscription recycling |
 | **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **20+ composite B-Tree indexes**, row-level `with_for_update` locks, lock-free startup migrations, 2-level tenant cache |
-| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & `@container` Cards** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px touch targets, `@container` stacked mobile tables, extracted cacheable `dashboard.js`, `85%` WebP compression, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
+| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & `@container` Cards + Sort Bar** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, `@container` stacked mobile tables + auto two-way `.ff-mobile-sort-bar`, collapsible disclosures, modular `dashboard.css`/`dashboard.js` & `trackers.css`, universal WebP compression, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
 | **Edge IoT ANPR Gate** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, bounded `ThreadPoolExecutor(2)` async GOV.UK + reception triage |
 | **Autonomous AI Copilot** | **13 Tools + Read-Only Text-to-SQL** | Google Gemini Flash/Pro REST engine, top-level PG `READ ONLY` + `statement_timeout = 5000ms` sandbox, Multimodal OCR with budget tracking & PII scrubbing |
 | **Security & UK GDPR/PECR** | **Waves 1–4 Hardening & AES-256 DR** | Zero hardcoded secrets CI gate, password-bound session revocation, auto `Secure` cookies, global CSP, 2FA remote e-signing, Finance-only `/static/uploads/*` allowlist, DSAR & Art. 17 anonymization, `PGPASSWORD` env `.zip.enc` DR |
-| **Automated Quality Gate** | **75 Suites / 436 Passing Tests** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
+| **Automated Quality Gate** | **75 Suites / 430 Passing Tests** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
 
 ---
 
@@ -152,7 +152,7 @@ sequenceDiagram
 * **Action (Waves 2 & 4 Engineering):**
   1. **Zero-N+1 Queries, Batch Preloading, Concurrency Locks & 20+ Composite B-Tree Indexes**: Engineered `preload_cycle_docs_and_contracts(plates)` + `joinedload`/`selectinload` strategies cutting `/api/contratos` from **96–102 down to 16 queries** (-83%) and `/api/dashboard` from **55 to 29 queries** (-47%), applied `SELECT ... FOR UPDATE` (`with_for_update()`) row locks on concurrent reversals and signatures, converted `/api/jobs/dvla/sync-fleet` to async `202` execution & LPR reception alerts to a bounded `ThreadPoolExecutor(max_workers=2)` (with `skip_delay=True` & closed DB sessions before sleep/HTTP), and added **20+ composite B-Tree indexes**.
   2. **Lock-Free PostgreSQL Startup & 2-Level Caching**: Inspected column metadata via SQLAlchemy `inspector.get_columns()` prior to `ALTER TABLE`, gated historical data backfills under one-time `job_locks` tokens (`schema_data_backfills_v3`), implemented a 2-level request+60s-TTL cache returning immutable `SimpleNamespace` company snapshots cleanly invalidated on updates, throttled `session['last_activity']` writes to >= 60s intervals, and bounded all DVLA/DVSA/LPR/Rewire in-memory caches (`500`–`1000` max entries).
-  3. **Modern iPhone PWA Ergonomics & Edge Optimization**: Configured `viewport-fit=cover` + `scroll-padding` safe areas, `@media (pointer: coarse)` 44px touch targets, CSS `@container (inline-size < 620px)` responsive stacked table cards (`MutationObserver`-backed `data-label` injection), collapsible mobile filter disclosures, `@property` scroll-fade tabs (`role="tablist"`), extracted cacheable `dashboard.js`, Nginx **HTTP/2** + Gzip (**-69.3%** payload), `ZIP_STORED` media backups, and lazy **906 KB** `html2pdf` loading.
+  3. **Modern iPhone PWA Ergonomics & Edge Optimization**: Configured `viewport-fit=cover` + `scroll-padding` safe areas, `@media (pointer: coarse)` 44px touch targets, CSS `@container (inline-size < 620px)` responsive stacked table cards (`MutationObserver`-backed `data-label` injection + automatic two-way `.ff-mobile-sort-bar` when `thead` hides), collapsible mobile filter/contract disclosures, `@property` scroll-fade tabs (`role="tablist"`), modular `dashboard.css`/`dashboard.js` (mobile alert priority) & `trackers.css`, universal client-side WebP compression (`compressImageBeforeUpload`), Nginx **HTTP/2** + Gzip (**-69.3%** payload), `ZIP_STORED` media backups, and lazy **906 KB** `html2pdf` loading.
 * **Result:** Sub-10ms warm endpoints, fast zero-lock multi-worker restarts on a lean GCP instance, and nearly 1 MB saved on every non-PDF page visit.
 
 ---
@@ -163,7 +163,7 @@ sequenceDiagram
 * **Action:** Built a **Three-Tier Concurrency & Anti-Ban Shield**:
   1. **POSIX Advisory File Locks (`fcntl.flock`)**: Ensures only one Gunicorn worker starts the background scheduler daemon.
   2. **Atomic SQL Execution Locks (`JobExecutionLock`)**: Conditional `UPDATE ... WHERE last_run_date != :today` guarantees idempotency across Gunicorn and Linux cron.
-  3. **Two-Phase Dispatch Reservation (`status='DISPATCHING'`) + Bank-Transfer Plate Prompt**: Workers commit a `DISPATCHING` reservation before entering the 15–30s humanized typing jitter, automatically reclaiming zombie locks > 10 min old. All automated and manual billing/PCN templates omit bank details while instructing riders to put their **registration plate as the bank transfer payment reference** (`When paying by bank transfer, please use <PLATE> as the payment reference.`).
+  3. **Two-Phase Dispatch Reservation, Snapshot Queue & Consolidated Reminders**: Workers commit a `DISPATCHING` reservation before entering 15–30s humanized jitter (reclaiming zombie locks > 10m), execute decoupled pure-dict batch queues (`_execute_whatsapp_dispatch_queue`) after closing SQLAlchemy sessions (preventing `DetachedInstanceError`), enforce per-recipient deduplication even on manual triggers, consolidate multiple `overdue_3plus` instalments into one summary per contract, and instruct riders to put their **registration plate as the bank transfer payment reference** (`When paying by bank transfer, please use <PLATE> as the payment reference.`).
 
 ```mermaid
 flowchart LR
@@ -220,7 +220,7 @@ sequenceDiagram
 ---
 
 ### Case Study 9: Mission-Critical GPS Telematics & Subscription Recycling (`Rewire GPSLive`)
-* **Action:** Enforced strict `Company` vs `Customer` hardware isolation across 300+ trackers, built smart multi-tracker ranking and live GPS telemetry (`accv`/`batv` voltage, UK reverse-geocoded address, elapsed duration), automated SORN/uninsured movement and tamper alerts with reading-timestamp deduplication, 120m Yard Geofences (`Yard Mode`), stolen-bike `Recovery Watch`, and 1-click Rewire WhatsApp workflows (`RewireActionRequest`) prioritizing uncovered active deals before recycling paid-off `Sale_Installment` or `Sold` subscriptions.
+* **Action:** Enforced strict `Company` vs `Customer` hardware isolation across 300+ trackers in an EN-GB Telemetry & Lifecycle console (`trackers.css`), added tracker installation notes & photo uploads (`Missing Location / Photo` filter + quick location chips + plate autocomplete), smart multi-tracker ranking and live GPS telemetry (`accv`/`batv` voltage, UK reverse-geocoded address, elapsed duration), automated SORN/uninsured movement and tamper alerts with reading-timestamp deduplication, 120m Yard Geofences (`Yard Mode`), stolen-bike `Recovery Watch`, and 1-click Rewire WhatsApp workflows (`RewireActionRequest`) prioritizing uncovered active deals before recycling paid-off `Sale_Installment` or `Sold` subscriptions.
 
 ---
 
@@ -231,7 +231,7 @@ sequenceDiagram
 
 ## 🧪 3. Deterministic Testing & Zero-Downtime CI/CD
 
-- **75 Automated Test Suites (`436 Tests` via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification** (~3.2 min full run).
+- **75 Automated Test Suites (`430 Tests` via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification** (~3.5 min full run).
 - **Git Hook CI/CD**: Pushing to the production bare Git repository triggers a `post-receive` deployment script updating `/var/www/ffmotors` and cleanly restarting `systemd` + Gunicorn (`gthread`).
 
 ---
@@ -246,7 +246,7 @@ sequenceDiagram
 | **Cloud, Edge & DevOps** | GCP Compute Engine (Ubuntu 22.04 LTS), Google Cloud Storage (30d DR), Nginx HTTP/2 + Gzip + WAF, Cloudflare TLS 1.3, Linux UFW, Docker Compose, Caddy 2 |
 | **Integrations & IoT** | GOV.UK DVLA VES & OAuth2 DVSA MOT History, Rewire GPSLive REST v1, Hikvision ISAPI ANPR Daemon (`PyInstaller` + `pystray`), Evolution API v2 + Redis |
 | **Security & UK Compliance** | OpenSSL AES-256-CBC PBKDF2 + `PGPASSWORD` env DR, Zero-Secrets CI Gate, Password-Bound Session Revocation, Global CSP, 2FA Remote e-Signing (ECA 2000 / eIDAS), UK GDPR (DSAR Export, HMRC-Safe Anonymization, 30d/180d/730d Purges) & UK PECR |
-| **Frontend & PWA** | Vanilla ES6+ JS (`dashboard.js`), Modern CSS (`@container` Stacked Cards, `@property` Scroll-Fade Tabs, `pointer: coarse` 44px Touch, `viewport-fit=cover`), 906 KB Lazy `html2pdf`, Self-Hosted WebP Compression, `signature_pad`, Dynamic PWA Manifest |
+| **Frontend & PWA** | Vanilla ES6+ JS (`app_shared.js`, `dashboard.js`), Modern CSS (`@container` Stacked Cards + Auto `.ff-mobile-sort-bar`, `@property` Scroll-Fade Tabs, `pointer: coarse` 44px Touch, `viewport-fit=cover`, `dashboard.css`, `trackers.css`), 906 KB Lazy `html2pdf`, Universal Self-Hosted WebP Compression, `signature_pad`, Dynamic PWA Manifest |
 
 ---
 
