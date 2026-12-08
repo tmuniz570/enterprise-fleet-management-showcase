@@ -3,20 +3,20 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.17.4)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.19.2)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.1_(13_Blueprints)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_%2F_16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Security](https://img.shields.io/badge/Security-UK_GDPR_%7C_eIDAS_%7C_AES--256-0A3161?style=for-the-badge)](#)
-[![Tests](https://img.shields.io/badge/Tests-75_Suites_%7C_430_Passed-22C55E?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/Tests-77_Suites_%7C_446_Passed-22C55E?style=for-the-badge)](#)
 
 <br/>
 
 > 🔒 **Architecture Showcase for CTOs, Engineering Managers & Technical Recruiters**  
 > This public repository is an **Architectural Case Study & Engineering Showcase** documenting a proprietary Vertical SaaS / ERP platform running in live daily commercial production in **Birmingham, United Kingdom**.  
-> Designed, architected, hardened, and operated end-to-end by **[Thiago Brandão](https://www.linkedin.com/in/tmuniz570)** across **195+ production releases** (proprietary source code and real customer/store credentials are kept strictly private).
+> Designed, architected, hardened, and operated end-to-end by **[Thiago Brandão](https://www.linkedin.com/in/tmuniz570)** across **200+ production releases** (proprietary source code and real customer/store credentials are kept strictly private).
 
 </div>
 
@@ -28,18 +28,19 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.17.4`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.19.2`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
 | **Live Commercial Fleet** | **198 Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade` & `Scrap` governance |
 | **Cloud GPS Telematics** | **300+ Trackers Audited** | Rewire GPSLive REST v1 integration, 12V/backup voltage diagnostics, 120m Yard Geofences, Stolen Recovery Watch & subscription recycling |
 | **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **20+ composite B-Tree indexes**, row-level `with_for_update` locks, lock-free startup migrations, 2-level tenant cache |
-| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & `@container` Cards + Sort Bar** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, `@container` stacked mobile tables + auto two-way `.ff-mobile-sort-bar`, collapsible disclosures, modular `dashboard.css`/`dashboard.js` & `trackers.css`, universal WebP compression, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
-| **Edge IoT ANPR Gate** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, bounded `ThreadPoolExecutor(2)` async GOV.UK + reception triage |
-| **Autonomous AI Copilot** | **13 Tools + Read-Only Text-to-SQL** | Google Gemini Flash/Pro REST engine, top-level PG `READ ONLY` + `statement_timeout = 5000ms` sandbox, Multimodal OCR with budget tracking & PII scrubbing |
-| **Security & UK GDPR/PECR** | **Waves 1–4 Hardening & AES-256 DR** | Zero hardcoded secrets CI gate, password-bound session revocation, auto `Secure` cookies, global CSP, 2FA remote e-signing, Finance-only `/static/uploads/*` allowlist, DSAR & Art. 17 anonymization, `PGPASSWORD` env `.zip.enc` DR |
-| **Automated Quality Gate** | **75 Suites / 430 Passing Tests** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
+| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` client upload pipeline (CSP-compliant local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
+| **Edge IoT ANPR Gate** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, bounded `ThreadPoolExecutor(2)` async GOV.UK + **WhatsApp Group (`@g.us`)** reception triage |
+| **Autonomous AI & Vision OCR** | **13 Tools + SQL + PCN/Insurance OCR** | Google Gemini Flash/Pro REST engine, top-level PG `READ ONLY` + `5000ms` SQL sandbox, **Multimodal PCN Fine Scanner** (`plate + offence date` matching), **Insurance Plate Cross-Check**, budget caps & PII scrubbing |
+| **Automated Ops & Reporting** | **11 Daily Jobs (`00:30–09:00` UK)** | `00:30 AM` segregated **Overdue Report A4 PDF (`fpdf2`)** via Evolution media API, `@g.us` cache-first `findChats` groups, external PCN reference privacy, and Store Settings chronological console |
+| **Security & UK GDPR/PECR** | **Waves 1–4 Hardening & AES-256 DR** | Zero hardcoded secrets CI gate, password-bound session revocation, auto `Secure` cookies, stream-stripped 32 MB PDF scan + EN-GB upload errors, 2FA remote e-signing, Finance allowlist, DSAR & Art. 17 anonymization, `PGPASSWORD` env `.zip.enc` DR |
+| **Automated Quality Gate** | **77 Suites / 446 Passing Tests** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
 
 ---
 
@@ -68,20 +69,20 @@ flowchart TD
     subgraph AppLayer ["Application & Autonomous Scheduler"]
         C1["Gunicorn 2x4 gthread + RedactingGunicornLogger"]
         C2["Flask 3.1 Core + 13 Modular Domain Blueprints"]
-        C3["APScheduler (01:00–09:00 Europe/London) + fcntl & DB Locks"]
+        C3["APScheduler (00:30–09:00 Europe/London) + fcntl & DB Locks"]
         C4["Zero-Trust Media Gatekeeper (proxy_pass + RBAC)"]
     end
 
-    subgraph AILayer ["Executive AI Copilot (Google Gemini)"]
+    subgraph AILayer ["Executive AI Copilot & OCR (Google Gemini)"]
         G1["Multi-Turn Function Calling (13 Tools, 8192 Token Anti-Truncation)"]
         G2["PostgreSQL READ ONLY Text-to-SQL (statement_timeout 5000ms)"]
-        G3["Multimodal Vision OCR + Free-Text PII Scrubbing"]
+        G3["PCN Fine & Insurance Vision OCR + Plate Cross-Check + PII Scrubbing"]
     end
 
     subgraph Integrations ["External Gateways & Encrypted Offsite DR"]
         D1["GOV.UK DVLA VES + OAuth2 DVSA MOT History"]
         D2["Rewire GPSLive REST v1 Telematics"]
-        D3["Evolution API v2 + Redis (Anti-Ban Jitter & Queue)"]
+        D3["Evolution API v2 + Redis (Groups @g.us, PDF Media & Anti-Ban)"]
         D4["OpenSSL AES-256-CBC PBKDF2 (.zip.enc) -> GCS 30-Day Vault"]
     end
 
@@ -100,13 +101,13 @@ flowchart TD
 
 ## 🧠 2. Deep-Dive Engineering Case Studies (STAR Format)
 
-### Case Study 1: Zero-Trust Executive AI Copilot — Read-Only PostgreSQL Text-to-SQL & Multimodal OCR
-* **Situation:** Fleet managers needed ad-hoc cross-domain diagnostics (overdue aging rankings, vehicle insurance policy validation, pre-delivery compliance gaps, DVLA/MOT live status) that static charts could not anticipate, while giving an LLM raw SQL or PII access created severe security and GDPR risks.
-* **Task:** Build a natural-language executive analyst embedded directly inside the ERP with deterministic read-only guarantees, strict RBAC isolation, multimodal PDF/image document inspection, and predictable token budgets.
+### Case Study 1: Zero-Trust Executive AI Copilot, PCN Fine Scanner & Insurance Plate Verification
+* **Situation:** Fleet managers needed ad-hoc cross-domain diagnostics (overdue aging rankings, vehicle insurance policy validation, compliance gaps, DVLA/MOT status) while operators spent significant time manually transcribing paper UK traffic penalty letters (PCNs), matching plates/dates to historic riders, and catching mismatched vehicle registration plates on uploaded insurance certificates.
+* **Task:** Build a natural-language executive analyst with deterministic read-only guarantees alongside multimodal PDF/image document ingestion for PCN fines and insurance compliance checks.
 * **Action:** Engineered `ai_service.py` atop **Google Gemini (`gemini-flash-latest` / `gemini-pro-latest`)** via direct HTTP REST:
   1. **13 Domain Tools + AST/DB-Hardened SQL Sandbox**: Enforces `SELECT`/`WITH` only, strips SQL comments before multi-statement checks, blocks `$$` dollar quoting, `WITH RECURSIVE`, system catalog tables/functions (`pg_catalog`, `information_schema`, `pg_stat_activity`, `query_to_xml`), sensitive columns (`password_hash`, `token_assinatura_*`), and internal audit/telemetry tables—executing inside a top-level isolated **PostgreSQL connection (`db.engine.connect()`) with `SET LOCAL TRANSACTION READ ONLY` and `statement_timeout = '5000ms'`** (eliminating subtransaction state errors).
   2. **Per-Tool RBAC & Free-Text PII Scrubbing**: Restricts audit log tools exclusively to Admins, claims tools to Claims-authorized operators, and KYC document tools to Rental staff; scrubs UK phones, emails, and postcodes across both tabular SQL rows and free-text summaries (`_scrub_pii_free_text`).
-  3. **Multimodal Vision OCR & Cost Governance**: Validates container-path containment via `os.path.commonpath`, enforces pre-flight budget limits (`check_ai_budget_and_limits`) and token/cost accounting (`track_ai_usage`), streams stored insurance PDFs/images as Base64 `inlineData`, pairs `8192`-token `maxOutputTokens` with transparent `MAX_TOKENS` continuation, exponential `503/429` retry, and real-time USD spend caps.
+  3. **Multimodal PCN Fine Scanner & Insurance Plate Cross-Check (`POST /api/financeiro/scan-pcn`)**: Accepts 1–2 fine photos or PDFs from the Dashboard, Finance, or Contract screens, extracts registration plate, issuing council reference, dates, and discount/full/escalated rates, cross-references `plate + offence date` against active and historical contracts (`EXACT_DATE_MATCH` / `AMBIGUOUS_SAME_DAY` / `NO_EXACT_DATE_MATCH`) and duplicate PCNs before pre-filling the modal and attaching files on save. In parallel, `extract_insurance_expiry_from_doc` validates policy registration plates (`evaluate_insurance_plate_match`) and logs non-blocking `INSURANCE_PLATE_MISMATCH` alerts while guarding every call with `os.path.commonpath`, budget accounting, and USD spend caps.
 * **Result:** Operators run multi-step ledger + document compliance audits in seconds inside a responsive `75vw` dark-glass drawer with sanitized outputs and zero accidental write risk.
 
 ```mermaid
@@ -139,7 +140,7 @@ sequenceDiagram
 * **Task:** Audit and harden every trust boundary—from edge secrets and upload parsers to customer privacy rights and encrypted disaster recovery—to production UK GDPR and OWASP standards.
 * **Action (Waves 1, 3 & 4 Hardening):**
   1. **Fail-Closed Runtime, Session Revocation & Zero-Secrets CI Hygiene**: Enforced fail-closed startup/auth guards for production secrets (`SECRET_KEY`, `CRON_SECRET_KEY`, `LPR_WEBHOOK_TOKEN`), eliminated all static fallback keys and hardcoded test credentials (verified by an automated secret-hygiene CI test), bound session tokens to `password_hash` (`User.get_session_token()`) to immediately revoke other devices on password change, auto-enabled `Secure` cookies behind Gunicorn, enforced global HTTP `Content-Security-Policy`, gated `/api/jobs/*` & `/logout` to `POST`, enforced anti-SSRF URL validation, and self-hosted `browser-image-compression.js`.
-  2. **2FA Remote Signing & Zero-Trust Media Vault (`/static/uploads/*`)**: Added rate-limited phone last-4-digits verification (`POST /assinar/<token>`, `POST /assinar/<token>/verificar`, zero PII rendered before 2FA), authenticated official signatory images (embedded as inline Data URIs post-2FA), and replaced a legacy denylist with a **Finance-only proof allowlist** on `/static/uploads/*` for non-rental users. Uploads undergo positive magic-byte checks, 32 MB PDF active-content scanning (`/js `, `/aa`, `/richmedia`, `/JavaScript`, `/Launch`), and mandatory Pillow re-encoding with zero raw fallback in production.
+  2. **2FA Remote Signing & Zero-Trust Media Vault (`/static/uploads/*`)**: Added rate-limited phone last-4-digits verification (`POST /assinar/<token>`, `POST /assinar/<token>/verificar`, zero PII rendered before 2FA), authenticated official signatory images (embedded as inline Data URIs post-2FA), and replaced a legacy denylist with a **Finance-only proof allowlist** on `/static/uploads/*` for non-rental users. Uploads undergo positive magic-byte checks (`.jfif` included), **stream-stripped 32 MB PDF active-content scanning** (`stream ... endstream` payloads stripped cleanly to eliminate false positives on legitimate multi-page scans while strictly blocking `/js `, `/aa`, `/richmedia`, `/JavaScript`, `/Launch`, HTML/SVG), strict Pillow re-encoding with zero raw fallback in production, and 100% EN-GB security diagnostics (`[UPLOAD_BLOCKED]`).
   3. **UK GDPR Data Subject Rights, PECR Opt-Out & 730-Day Retention**: Added Admin **DSAR JSON Export** (including watchlist, contract attachments, forensic signing metadata, and phone-matched WhatsApp logs) and **HMRC-safe Anonymization** (blocks with `409` if contracts are still open, deletes unshared KYC files from disk, redacts WhatsApp/AuditLog/Claim/Watchlist/IP records while preserving HMRC accounting invoices), 730-day `AuditLog` pruning alongside 30-day LPR/AI and 180-day WhatsApp purges, and `"Reply STOP..."` opt-out (`opt_out_marketing`) on `Sold`-bike MOT reminders.
   4. **OpenSSL AES-256-CBC PBKDF2 Encrypted Backups (`backup.py` / `restore.py`)**: Isolated PostgreSQL credentials cleanly in `PGPASSWORD` child process environments (never CLI `argv`), excluded `.env*` and private keys from archives, encrypted nightly snapshots using OpenSSL `aes-256-cbc` (`-pbkdf2 -iter 200000`) into `.zip.enc` replicated 30 days to Google Cloud Storage, added Zip-Slip/symlink validation in `restore.py`, and wired instant WhatsApp failure alerts (`SYSTEM_BACKUP_FAILED`).
 * **Result:** Full end-to-end cryptographic protection from live user sessions down to offsite GCS disaster recovery snapshots, validated by dedicated security and GDPR test suites.
@@ -152,18 +153,18 @@ sequenceDiagram
 * **Action (Waves 2 & 4 Engineering):**
   1. **Zero-N+1 Queries, Batch Preloading, Concurrency Locks & 20+ Composite B-Tree Indexes**: Engineered `preload_cycle_docs_and_contracts(plates)` + `joinedload`/`selectinload` strategies cutting `/api/contratos` from **96–102 down to 16 queries** (-83%) and `/api/dashboard` from **55 to 29 queries** (-47%), applied `SELECT ... FOR UPDATE` (`with_for_update()`) row locks on concurrent reversals and signatures, converted `/api/jobs/dvla/sync-fleet` to async `202` execution & LPR reception alerts to a bounded `ThreadPoolExecutor(max_workers=2)` (with `skip_delay=True` & closed DB sessions before sleep/HTTP), and added **20+ composite B-Tree indexes**.
   2. **Lock-Free PostgreSQL Startup & 2-Level Caching**: Inspected column metadata via SQLAlchemy `inspector.get_columns()` prior to `ALTER TABLE`, gated historical data backfills under one-time `job_locks` tokens (`schema_data_backfills_v3`), implemented a 2-level request+60s-TTL cache returning immutable `SimpleNamespace` company snapshots cleanly invalidated on updates, throttled `session['last_activity']` writes to >= 60s intervals, and bounded all DVLA/DVSA/LPR/Rewire in-memory caches (`500`–`1000` max entries).
-  3. **Modern iPhone PWA Ergonomics & Edge Optimization**: Configured `viewport-fit=cover` + `scroll-padding` safe areas, `@media (pointer: coarse)` 44px touch targets, CSS `@container (inline-size < 620px)` responsive stacked table cards (`MutationObserver`-backed `data-label` injection + automatic two-way `.ff-mobile-sort-bar` when `thead` hides), collapsible mobile filter/contract disclosures, `@property` scroll-fade tabs (`role="tablist"`), modular `dashboard.css`/`dashboard.js` (mobile alert priority) & `trackers.css`, universal client-side WebP compression (`compressImageBeforeUpload`), Nginx **HTTP/2** + Gzip (**-69.3%** payload), `ZIP_STORED` media backups, and lazy **906 KB** `html2pdf` loading.
+  3. **Modern iPhone PWA Ergonomics, Safari/HEIC Upload Pipeline & Edge Optimization**: Configured `viewport-fit=cover` + `scroll-padding` safe areas, `@media (pointer: coarse)` 44px touch targets, CSS `@container (inline-size < 620px)` responsive stacked table cards (`MutationObserver`-backed `data-label` injection + automatic two-way `.ff-mobile-sort-bar` when `thead` hides), collapsible mobile filter/contract disclosures, `@property` scroll-fade tabs (`role="tablist"`), modular `dashboard.css`/`dashboard.js` & `trackers.css`, unified Safari/iOS JPEG+HEIC-safe `1600px` `alwaysKeepResolution` client compression (`compressImageBeforeUpload` with local CSP-compliant `libURL` + server WebP `< 300 KB`), Nginx **HTTP/2** + Gzip (**-69.3%** payload), `ZIP_STORED` media backups, and lazy **906 KB** `html2pdf` loading.
 * **Result:** Sub-10ms warm endpoints, fast zero-lock multi-worker restarts on a lean GCP instance, and nearly 1 MB saved on every non-PDF page visit.
 
 ---
 
-### Case Study 4: Eliminating Multi-Worker Race Conditions in Billing & Anti-Ban Messaging
-* **Situation:** Running multiple **Gunicorn `gthread` worker processes** alongside Linux cron triggers means autonomous billing (`01:00 AM`) and WhatsApp collections (`08:00`–`09:00 AM`) risk concurrent execution, double-billing, or socket saturation on Baileys/Evolution API.
-* **Task:** Guarantee exactly-once daily execution and zero duplicate WhatsApp dispatches across multi-process workers and OS crontabs.
-* **Action:** Built a **Three-Tier Concurrency & Anti-Ban Shield**:
-  1. **POSIX Advisory File Locks (`fcntl.flock`)**: Ensures only one Gunicorn worker starts the background scheduler daemon.
+### Case Study 4: Multi-Worker Race Conditions, Daily Overdue PDF (`00:30 AM`) & WhatsApp Group Architecture
+* **Situation:** Running multiple **Gunicorn `gthread` worker processes** alongside Linux cron triggers means autonomous billing (`01:00 AM`), nightly PDF reporting (`00:30 AM`), and WhatsApp collections (`08:00`–`09:00 AM`) risk concurrent execution, socket saturation, or Evolution API `429 rate-overlimit` errors on live group fetches.
+* **Task:** Guarantee exactly-once daily execution, zero duplicate WhatsApp dispatches, reliable `00:30 AM` segregated PDF delivery, WhatsApp Group (`@g.us`) routing for yard alerts, and a Store Settings single-source console.
+* **Action:** Built a **Three-Tier Concurrency, Reporting & Group Delivery Shield**:
+  1. **POSIX Advisory File Locks (`fcntl.flock`)**: Ensures only one Gunicorn worker starts the background scheduler daemon (`11` daily London-timezone jobs).
   2. **Atomic SQL Execution Locks (`JobExecutionLock`)**: Conditional `UPDATE ... WHERE last_run_date != :today` guarantees idempotency across Gunicorn and Linux cron.
-  3. **Two-Phase Dispatch Reservation, Snapshot Queue & Consolidated Reminders**: Workers commit a `DISPATCHING` reservation before entering 15–30s humanized jitter (reclaiming zombie locks > 10m), execute decoupled pure-dict batch queues (`_execute_whatsapp_dispatch_queue`) after closing SQLAlchemy sessions (preventing `DetachedInstanceError`), enforce per-recipient deduplication even on manual triggers, consolidate multiple `overdue_3plus` instalments into one summary per contract, and instruct riders to put their **registration plate as the bank transfer payment reference** (`When paying by bank transfer, please use <PLATE> as the payment reference.`).
+  3. **Daily `00:30 AM` Overdue Report PDF (`fpdf2`) & Cache-First `@g.us` Groups**: Generates an in-memory segregated A4 PDF (`overdue_report_service.py`: `Active Arrears` vs `Paused & Silenced Arrears`) dispatched via `/message/sendMedia/` (or a `£0.00` confirmation text on zero arrears); supports `@g.us` Group JIDs discovered via cache-first `POST /chat/findChats/{instance}` (bypassing Baileys `429` group-metadata timeouts); commits a two-phase `DISPATCHING` reservation and decoupled dict queues (`_execute_whatsapp_dispatch_queue`) preventing `DetachedInstanceError`; withholds fine reference numbers from customer chat; and surfaces all Store Settings targets in a chronological (`00:30`–`09:00`) operations UI with one-click test chips and `👥 Group` log badges.
 
 ```mermaid
 flowchart LR
@@ -180,7 +181,7 @@ flowchart LR
 
 ### Case Study 5: FinTech Ledger, Statutory UK PCN Lifecycle & 14-Day Deposit Quarantine
 * **Situation:** Commercial rental ledgers handle partial weekly payments, multi-method settlements (Cash, Card, Bank Transfer, Part-Exchange), refundable security deposits exposed to delayed UK traffic fines (PCNs), and instalment vehicle sales.
-* **Action:** Modeled a transactional ledger supporting linked partial-payment child splits (`⚡ Bal #ID`) with atomic reversal merging, an end-of-day Cash Register Closing Sheet (`/financeiro/fechamento-caixa/print`), a strict **15-day `Deposit_Hold` quarantine** (releasing the vehicle to `Available` immediately while alerting management on Day 14+ for manual sign-off), and a **3-tier UK PCN rate engine** (`EARLY_DISCOUNT` +14/21d, `STANDARD_FULL` +28d, `ESCALATED_WARNING` Charge Certificate +50%) with internal `COUNCIL_PAID` settlement proof concealed from customer-facing reminders and D-2 statutory deadline alerts.
+* **Action:** Modeled a transactional ledger supporting linked partial-payment child splits (`⚡ Bal #ID`) with atomic reversal merging, an end-of-day Cash Register Closing Sheet (`/financeiro/fechamento-caixa/print`), a strict **15-day `Deposit_Hold` quarantine** (releasing the vehicle to `Available` immediately while alerting management on Day 14+ for manual sign-off), Gemini **AI photo/PDF PCN fine ingestion** with automatic plate/date matching across contracts, and a **3-tier UK PCN rate engine** (`EARLY_DISCOUNT` +14/21d, `STANDARD_FULL` +28d, `ESCALATED_WARNING` Charge Certificate +50%) with both internal `COUNCIL_PAID` status and PCN reference numbers strictly withheld from customer-facing reminders.
 
 ---
 
@@ -195,7 +196,7 @@ flowchart LR
 ---
 
 ### Case Study 8: Real-Time Edge IoT ANPR Gatekeeper (Hikvision ISAPI `alertStream`)
-* **Action:** Built a lightweight Windows background daemon ([`lpr_bridge.py`](https://github.com/tmuniz570/enterprise-fleet-management-showcase)) streaming real-time XML plate events from a Hikvision DeepinView ANPR camera (`<NVR_LAN_IP>` Virtual Host) with system tray status, persistent 500-event offline FIFO buffering, dynamic UK age-code validation, 2s `BurstAggregator`, header `X-LPR-Token` rotation, and 1-char OCR fleet autocorrection. The cloud webhook responds in ~15ms while dispatching async reception-only WhatsApp alerts for fleet arrears, GPS/SORN violations, DVLA/MOT issues, `Pre-Delivery` gaps, **Workshop Debtor Watchlist** promises, and rate-limited async Level B external visitor GOV.UK lookups.
+* **Action:** Built a lightweight Windows background daemon ([`lpr_bridge.py`](https://github.com/tmuniz570/enterprise-fleet-management-showcase)) streaming real-time XML plate events from a Hikvision DeepinView ANPR camera (`<NVR_LAN_IP>` Virtual Host) with system tray status, persistent 500-event offline FIFO buffering, dynamic UK age-code validation, 2s `BurstAggregator`, header `X-LPR-Token` rotation, and 1-char OCR fleet autocorrection. The cloud webhook responds in ~15ms while dispatching async **Reception WhatsApp (individual or `@g.us` group)** alerts for fleet arrears, GPS/SORN violations, DVLA/MOT issues, `Pre-Delivery` gaps, **Workshop Debtor Watchlist** promises, and rate-limited async Level B external visitor GOV.UK lookups.
 
 ```mermaid
 sequenceDiagram
@@ -224,14 +225,14 @@ sequenceDiagram
 
 ---
 
-### Case Study 10: Modularization (13 Blueprints) & Multi-Tenant White-Label Docker SaaS
-* **Action:** Refactored a legacy monolith into **13 cohesive Flask Blueprints** and **7 pure service modules**, added database-backed `TenantSettings` + `Company` white-label configuration (`@require_feature` toggles, dynamic PWA `/manifest.json`, Root Admin asset uploads validated by Pillow), and packaged an isolated container stack (`Dockerfile` with `openssl` + `pg_dump`, `docker-compose.yml` with optional Caddy 2 auto-HTTPS & Evolution API profiles, and CLI tenant provisioning).
+### Case Study 10: Modularization (13 Blueprints, 8 Services) & Multi-Tenant White-Label Docker SaaS
+* **Action:** Refactored a legacy monolith into **13 cohesive Flask Blueprints** and **8 pure service modules** (including `fpdf2` PDF reporting), added database-backed `TenantSettings` + `Company` white-label configuration (`@require_feature` toggles, dynamic PWA `/manifest.json`, Root Admin asset uploads validated by Pillow), and packaged an isolated container stack (`Dockerfile` with `openssl` + `pg_dump`, `docker-compose.yml` with optional Caddy 2 auto-HTTPS & Evolution API profiles, and CLI tenant provisioning).
 
 ---
 
 ## 🧪 3. Deterministic Testing & Zero-Downtime CI/CD
 
-- **75 Automated Test Suites (`430 Tests` via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification** (~3.5 min full run).
+- **77 Automated Test Suites (`446 Tests` via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification** (~3.5 min full run).
 - **Git Hook CI/CD**: Pushing to the production bare Git repository triggers a `post-receive` deployment script updating `/var/www/ffmotors` and cleanly restarting `systemd` + Gunicorn (`gthread`).
 
 ---
@@ -240,13 +241,13 @@ sequenceDiagram
 
 | Category | Stack |
 | :--- | :--- |
-| **Backend & Architecture** | Python 3.10+, Flask 3.1 (13 Blueprints), SQLAlchemy 2.0 (24 Tables), Flask-Login, Gunicorn (`gthread`), APScheduler, POSIX `fcntl` |
+| **Backend & Architecture** | Python 3.10+, Flask 3.1 (13 Blueprints, 8 Services), SQLAlchemy 2.0 (24 Tables), Flask-Login, Gunicorn (`gthread`), APScheduler, POSIX `fcntl`, `fpdf2` |
 | **Database & Caching** | PostgreSQL 14 / 16 (`pool_size=4, max_overflow=4`, 20+ Composite B-Tree Indexes, Weekly `VACUUM ANALYZE`), Request + 60s TTL Caching |
-| **AI & Document Vision** | Google Gemini Flash/Pro REST API (13 Domain Tools, Isolated PG `READ ONLY` Text-to-SQL Sandbox, Multimodal Vision OCR, PII Scrubbing) |
+| **AI & Document Vision** | Google Gemini Flash/Pro REST API (13 Domain Tools, Isolated PG `READ ONLY` Text-to-SQL Sandbox, PCN Fine & Insurance Vision OCR + Plate Cross-Check, PII Scrubbing) |
 | **Cloud, Edge & DevOps** | GCP Compute Engine (Ubuntu 22.04 LTS), Google Cloud Storage (30d DR), Nginx HTTP/2 + Gzip + WAF, Cloudflare TLS 1.3, Linux UFW, Docker Compose, Caddy 2 |
-| **Integrations & IoT** | GOV.UK DVLA VES & OAuth2 DVSA MOT History, Rewire GPSLive REST v1, Hikvision ISAPI ANPR Daemon (`PyInstaller` + `pystray`), Evolution API v2 + Redis |
-| **Security & UK Compliance** | OpenSSL AES-256-CBC PBKDF2 + `PGPASSWORD` env DR, Zero-Secrets CI Gate, Password-Bound Session Revocation, Global CSP, 2FA Remote e-Signing (ECA 2000 / eIDAS), UK GDPR (DSAR Export, HMRC-Safe Anonymization, 30d/180d/730d Purges) & UK PECR |
-| **Frontend & PWA** | Vanilla ES6+ JS (`app_shared.js`, `dashboard.js`), Modern CSS (`@container` Stacked Cards + Auto `.ff-mobile-sort-bar`, `@property` Scroll-Fade Tabs, `pointer: coarse` 44px Touch, `viewport-fit=cover`, `dashboard.css`, `trackers.css`), 906 KB Lazy `html2pdf`, Universal Self-Hosted WebP Compression, `signature_pad`, Dynamic PWA Manifest |
+| **Integrations & IoT** | GOV.UK DVLA VES & OAuth2 DVSA MOT History, Rewire GPSLive REST v1, Hikvision ISAPI ANPR Daemon (`PyInstaller` + `pystray`), Evolution API v2 + Redis (Groups `@g.us`, Media PDF & `findChats` cache) |
+| **Security & UK Compliance** | OpenSSL AES-256-CBC PBKDF2 + `PGPASSWORD` env DR, Zero-Secrets CI Gate, Password-Bound Session Revocation, Stream-Stripped 32 MB PDF Scan, 2FA Remote e-Signing (ECA 2000 / eIDAS), UK GDPR (DSAR Export, HMRC-Safe Anonymization, 30d/180d/730d Purges) & UK PECR |
+| **Frontend & PWA** | Vanilla ES6+ JS (`app_shared.js`, `dashboard.js`, `pcn_scanner.js`), Modern CSS (`@container` Stacked Cards + `.ff-mobile-sort-bar`, `@property` Scroll-Fade Tabs, `pointer: coarse` 44px Touch, `viewport-fit=cover`, `dashboard.css`, `trackers.css`), 906 KB Lazy `html2pdf`, Safari/HEIC-safe `1600px` Compression, `signature_pad`, Dynamic PWA Manifest |
 
 ---
 
