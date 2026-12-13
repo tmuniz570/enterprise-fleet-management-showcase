@@ -3,14 +3,14 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.19.2)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.21.0)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.1_(13_Blueprints)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_%2F_16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Security](https://img.shields.io/badge/Security-UK_GDPR_%7C_eIDAS_%7C_AES--256-0A3161?style=for-the-badge)](#)
-[![Tests](https://img.shields.io/badge/Tests-77_Suites_%7C_446_Passed-22C55E?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/Tests-79_Suites_Passed-22C55E?style=for-the-badge)](#)
 
 <br/>
 
@@ -28,19 +28,19 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.19.2`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.21.0`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
-| **Live Commercial Fleet** | **198 Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade` & `Scrap` governance |
-| **Cloud GPS Telematics** | **300+ Trackers Audited** | Rewire GPSLive REST v1 integration, 12V/backup voltage diagnostics, 120m Yard Geofences, Stolen Recovery Watch & subscription recycling |
+| **Live Commercial Fleet** | **185+ Active Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade`, `Scrap` & idempotent GOV.UK sync |
+| **Cloud GPS Telematics** | **300+ Trackers Audited + Fleet Map** | Rewire GPSLive REST v1, native OSM Fleet Live Map, 1-step atomic Quick Swap, 12V diagnostics, 120m Yard Geofences, Recovery Watch & batch Rewire WhatsApp |
 | **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **20+ composite B-Tree indexes**, row-level `with_for_update` locks, lock-free startup migrations, 2-level tenant cache |
 | **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` client upload pipeline (CSP-compliant local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
 | **Edge IoT ANPR Gate** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, bounded `ThreadPoolExecutor(2)` async GOV.UK + **WhatsApp Group (`@g.us`)** reception triage |
 | **Autonomous AI & Vision OCR** | **13 Tools + SQL + PCN/Insurance OCR** | Google Gemini Flash/Pro REST engine, top-level PG `READ ONLY` + `5000ms` SQL sandbox, **Multimodal PCN Fine Scanner** (`plate + offence date` matching), **Insurance Plate Cross-Check**, budget caps & PII scrubbing |
-| **Automated Ops & Reporting** | **11 Daily Jobs (`00:30–09:00` UK)** | `00:30 AM` segregated **Overdue Report A4 PDF (`fpdf2`)** via Evolution media API, `@g.us` cache-first `findChats` groups, external PCN reference privacy, and Store Settings chronological console |
+| **Automated Ops & Reporting** | **12 Daily Jobs (`00:30–09:00` UK)** | `00:30 AM` **Overdue Report A4 PDF** & `00:35 AM` **Daily Closing Sheet A4 PDF (`fpdf2`)** via Evolution media API, `@g.us` groups, change-gated GOV.UK audit digest & Store Settings console |
 | **Security & UK GDPR/PECR** | **Waves 1–4 Hardening & AES-256 DR** | Zero hardcoded secrets CI gate, password-bound session revocation, auto `Secure` cookies, stream-stripped 32 MB PDF scan + EN-GB upload errors, 2FA remote e-signing, Finance allowlist, DSAR & Art. 17 anonymization, `PGPASSWORD` env `.zip.enc` DR |
-| **Automated Quality Gate** | **77 Suites / 446 Passing Tests** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
+| **Automated Quality Gate** | **79 Deterministic Test Suites** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
 
 ---
 
@@ -225,14 +225,14 @@ sequenceDiagram
 
 ---
 
-### Case Study 10: Modularization (13 Blueprints, 8 Services) & Multi-Tenant White-Label Docker SaaS
-* **Action:** Refactored a legacy monolith into **13 cohesive Flask Blueprints** and **8 pure service modules** (including `fpdf2` PDF reporting), added database-backed `TenantSettings` + `Company` white-label configuration (`@require_feature` toggles, dynamic PWA `/manifest.json`, Root Admin asset uploads validated by Pillow), and packaged an isolated container stack (`Dockerfile` with `openssl` + `pg_dump`, `docker-compose.yml` with optional Caddy 2 auto-HTTPS & Evolution API profiles, and CLI tenant provisioning).
+### Case Study 10: Modularization (13 Blueprints, 9 Services) & Multi-Tenant White-Label Docker SaaS
+* **Action:** Refactored a legacy monolith into **13 cohesive Flask Blueprints** and **9 pure service modules** (including `fpdf2` PDF reporting), added database-backed `TenantSettings` + `Company` white-label configuration (`@require_feature` toggles, dynamic PWA `/manifest.json`, Root Admin asset uploads validated by Pillow), and packaged an isolated container stack (`Dockerfile` with `openssl` + `pg_dump`, `docker-compose.yml` with optional Caddy 2 auto-HTTPS & Evolution API profiles, and CLI tenant provisioning).
 
 ---
 
 ## 🧪 3. Deterministic Testing & Zero-Downtime CI/CD
 
-- **77 Automated Test Suites (`446 Tests` via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification** (~3.5 min full run).
+- **79 Automated Test Suites (via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification**.
 - **Git Hook CI/CD**: Pushing to the production bare Git repository triggers a `post-receive` deployment script updating `/var/www/ffmotors` and cleanly restarting `systemd` + Gunicorn (`gthread`).
 
 ---
@@ -241,7 +241,7 @@ sequenceDiagram
 
 | Category | Stack |
 | :--- | :--- |
-| **Backend & Architecture** | Python 3.10+, Flask 3.1 (13 Blueprints, 8 Services), SQLAlchemy 2.0 (24 Tables), Flask-Login, Gunicorn (`gthread`), APScheduler, POSIX `fcntl`, `fpdf2` |
+| **Backend & Architecture** | Python 3.10+, Flask 3.1 (13 Blueprints, 9 Services), SQLAlchemy 2.0 (24 Tables), Flask-Login, Gunicorn (`gthread`), APScheduler, POSIX `fcntl`, `fpdf2` |
 | **Database & Caching** | PostgreSQL 14 / 16 (`pool_size=4, max_overflow=4`, 20+ Composite B-Tree Indexes, Weekly `VACUUM ANALYZE`), Request + 60s TTL Caching |
 | **AI & Document Vision** | Google Gemini Flash/Pro REST API (13 Domain Tools, Isolated PG `READ ONLY` Text-to-SQL Sandbox, PCN Fine & Insurance Vision OCR + Plate Cross-Check, PII Scrubbing) |
 | **Cloud, Edge & DevOps** | GCP Compute Engine (Ubuntu 22.04 LTS), Google Cloud Storage (30d DR), Nginx HTTP/2 + Gzip + WAF, Cloudflare TLS 1.3, Linux UFW, Docker Compose, Caddy 2 |
