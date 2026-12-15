@@ -3,7 +3,7 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.1)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.2)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
@@ -28,7 +28,7 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.1`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.2`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
@@ -37,10 +37,10 @@ This platform is a **production-hardened Enterprise Resource Planning (ERP) & Fi
 | **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **20+ composite B-Tree indexes**, row-level `with_for_update` locks, lock-free startup migrations, 2-level tenant cache |
 | **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` client upload pipeline (CSP-compliant local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
 | **Edge IoT ANPR Gate** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, bounded `ThreadPoolExecutor(2)` async GOV.UK + **WhatsApp Group (`@g.us`)** reception triage |
-| **Autonomous AI & Vision OCR** | **13 Tools + SQL + PCN/Insurance OCR** | Google Gemini Flash/Pro REST engine, top-level PG `READ ONLY` + `5000ms` SQL sandbox, **Multimodal PCN Fine Scanner** (`plate + offence date` matching), **Insurance Plate Cross-Check**, budget caps & PII scrubbing |
+| **Autonomous AI & Vision OCR** | **13 Tools + SQL + `responseSchema` OCR** | Google Gemini Flash/Pro REST (`x-goog-api-key` headers), top-level PG `READ ONLY` + `5000ms` SQL sandbox, **`responseSchema` Structured Output PCN & Insurance OCR** (`plate + offence date` matching), budget caps & PII scrubbing |
 | **Automated Ops & Reporting** | **12 Daily Jobs (`00:30–09:00` UK)** | `00:30 AM` **Overdue Report A4 PDF** & `00:35 AM` **Daily Closing Sheet A4 PDF (`fpdf2`)** via Evolution media API, `@g.us` groups, change-gated GOV.UK audit digest & Store Settings console |
 | **Security, 2FA & GDPR** | **Enforced TOTP 2FA & AES-256 DR** | Pure-Python RFC 6238 TOTP 2FA + QR SVG enrollment, 2FA-verified password recovery, opt-in 30d HMAC trusted device (cleared on logout), Root-only 2FA reset, zero hardcoded secrets CI gate, password-bound session revocation, 2FA remote e-signing, DSAR & Art. 17 anonymization, `.zip.enc` DR |
-| **Automated Quality Gate** | **80 Deterministic Test Suites** | Ephemeral SQLite DB & upload sandbox (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
+| **Automated Quality Gate** | **80 Parallel Suites (~70s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
 
 ---
 
