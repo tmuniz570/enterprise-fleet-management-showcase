@@ -3,7 +3,7 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.2)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.5)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
@@ -28,19 +28,19 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.2`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.5`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
-| **Live Commercial Fleet** | **185+ Active Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade`, `Scrap` & idempotent GOV.UK sync |
-| **Cloud GPS Telematics** | **300+ Trackers Audited + Fleet Map** | Rewire GPSLive REST v1, native OSM Fleet Live Map, 1-step atomic Quick Swap, 12V diagnostics, 120m Yard Geofences, Recovery Watch & batch Rewire WhatsApp |
+| **Live Commercial Fleet** | **185+ Active Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade`, `Scrap` (`is_scrap=True` excluded from tracker deficits) & idempotent GOV.UK sync (`dvla_v5c_alert_ack_date` persistence) |
+| **Cloud GPS Telematics** | **300+ Trackers Audited + Fleet Map** | Rewire GPSLive REST v1, native OSM Fleet Live Map (integrated into `/trackers` tab bar), unified unpaid-charge payoff parity, 1-step atomic Quick Swap, 12V diagnostics, 120m Yard Geofences & Recovery Watch |
 | **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **20+ composite B-Tree indexes**, row-level `with_for_update` locks, lock-free startup migrations, 2-level tenant cache |
-| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` client upload pipeline (CSP-compliant local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
-| **Edge IoT ANPR Gate** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, bounded `ThreadPoolExecutor(2)` async GOV.UK + **WhatsApp Group (`@g.us`)** reception triage |
+| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, priority Dashboard layout (LPR + Action Required & Notices in left primary column & mobile top via `display: contents`, compact-by-default sections, `@container` inspections), `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` upload pipeline (local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
+| **Multi-Site Edge IoT ANPR** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, explicit `X-LPR-Location` multi-branch tagging (zero implicit fallback) + per-branch debounce & **WhatsApp Group (`@g.us`)** reception triage |
 | **Autonomous AI & Vision OCR** | **13 Tools + SQL + `responseSchema` OCR** | Google Gemini Flash/Pro REST (`x-goog-api-key` headers), top-level PG `READ ONLY` + `5000ms` SQL sandbox, **`responseSchema` Structured Output PCN & Insurance OCR** (`plate + offence date` matching), budget caps & PII scrubbing |
-| **Automated Ops & Reporting** | **12 Daily Jobs (`00:30–09:00` UK)** | `00:30 AM` **Overdue Report A4 PDF** & `00:35 AM` **Daily Closing Sheet A4 PDF (`fpdf2`)** via Evolution media API, `@g.us` groups, change-gated GOV.UK audit digest & Store Settings console |
+| **Automated Ops & Reporting** | **12 Daily Jobs (`00:30–09:00` UK)** | `00:30 AM` **Overdue Report A4 PDF** & `00:35 AM` **Daily Closing Sheet A4 PDF (`fpdf2`)** via Evolution media API, `@g.us` groups, post-restart Baileys readiness polling watchdog (`10s–45s`), change-gated GOV.UK audit digest & Store Settings console |
 | **Security, 2FA & GDPR** | **Enforced TOTP 2FA & AES-256 DR** | Pure-Python RFC 6238 TOTP 2FA + QR SVG enrollment, 2FA-verified password recovery, opt-in 30d HMAC trusted device (cleared on logout), Root-only 2FA reset, zero hardcoded secrets CI gate, password-bound session revocation, 2FA remote e-signing, DSAR & Art. 17 anonymization, `.zip.enc` DR |
-| **Automated Quality Gate** | **80 Parallel Suites (~70s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
+| **Automated Quality Gate** | **80 Parallel Suites (~56s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
 
 ---
 
@@ -153,7 +153,7 @@ sequenceDiagram
 * **Action (Waves 2 & 4 Engineering):**
   1. **Zero-N+1 Queries, Batch Preloading, Concurrency Locks & 20+ Composite B-Tree Indexes**: Engineered `preload_cycle_docs_and_contracts(plates)` + `joinedload`/`selectinload` strategies cutting `/api/contratos` from **96–102 down to 16 queries** (-83%) and `/api/dashboard` from **55 to 29 queries** (-47%), applied `SELECT ... FOR UPDATE` (`with_for_update()`) row locks on concurrent reversals and signatures, converted `/api/jobs/dvla/sync-fleet` to async `202` execution & LPR reception alerts to a bounded `ThreadPoolExecutor(max_workers=2)` (with `skip_delay=True` & closed DB sessions before sleep/HTTP), and added **20+ composite B-Tree indexes**.
   2. **Lock-Free PostgreSQL Startup & 2-Level Caching**: Inspected column metadata via SQLAlchemy `inspector.get_columns()` prior to `ALTER TABLE`, gated historical data backfills under one-time `job_locks` tokens (`schema_data_backfills_v3`), implemented a 2-level request+60s-TTL cache returning immutable `SimpleNamespace` company snapshots cleanly invalidated on updates, throttled `session['last_activity']` writes to >= 60s intervals, and bounded all DVLA/DVSA/LPR/Rewire in-memory caches (`500`–`1000` max entries).
-  3. **Modern iPhone PWA Ergonomics, Safari/HEIC Upload Pipeline & Edge Optimization**: Configured `viewport-fit=cover` + `scroll-padding` safe areas, `@media (pointer: coarse)` 44px touch targets, CSS `@container (inline-size < 620px)` responsive stacked table cards (`MutationObserver`-backed `data-label` injection + automatic two-way `.ff-mobile-sort-bar` when `thead` hides), collapsible mobile filter/contract disclosures, `@property` scroll-fade tabs (`role="tablist"`), modular `dashboard.css`/`dashboard.js` & `trackers.css`, unified Safari/iOS JPEG+HEIC-safe `1600px` `alwaysKeepResolution` client compression (`compressImageBeforeUpload` with local CSP-compliant `libURL` + server WebP `< 300 KB`), Nginx **HTTP/2** + Gzip (**-69.3%** payload), `ZIP_STORED` media backups, and lazy **906 KB** `html2pdf` loading.
+  3. **Modern iPhone PWA Ergonomics, Priority Dashboard Layout & Edge Optimization**: Configured `viewport-fit=cover` + `scroll-padding` safe areas, `@media (pointer: coarse)` 44px touch targets, priority split Dashboard (placing LPR Camera Detections + Action Required & Notices in the primary desktop left column and top mobile order via `display: contents`, compact-by-default sections, and `@container (inline-size < 560px)` inspection cards alongside Maintenance on the right), CSS `@container (inline-size < 620px)` responsive stacked table cards (`MutationObserver`-backed `data-label` injection + automatic two-way `.ff-mobile-sort-bar` when `thead` hides), collapsible mobile filter/contract disclosures, `@property` scroll-fade tabs (`role="tablist"`), modular `dashboard.css`/`dashboard.js` & `trackers.css`, unified Safari/iOS JPEG+HEIC-safe `1600px` `alwaysKeepResolution` client compression (`compressImageBeforeUpload` with local CSP-compliant `libURL` + server WebP `< 300 KB`), Nginx **HTTP/2** + Gzip (**-69.3%** payload), `ZIP_STORED` media backups, and lazy **906 KB** `html2pdf` loading.
 * **Result:** Sub-10ms warm endpoints, fast zero-lock multi-worker restarts on a lean GCP instance, and nearly 1 MB saved on every non-PDF page visit.
 
 ---
@@ -195,8 +195,8 @@ flowchart LR
 
 ---
 
-### Case Study 8: Real-Time Edge IoT ANPR Gatekeeper (Hikvision ISAPI `alertStream`)
-* **Action:** Built a lightweight Windows background daemon ([`lpr_bridge.py`](https://github.com/tmuniz570/enterprise-fleet-management-showcase)) streaming real-time XML plate events from a Hikvision DeepinView ANPR camera (`<NVR_LAN_IP>` Virtual Host) with system tray status, persistent 500-event offline FIFO buffering, dynamic UK age-code validation, 2s `BurstAggregator`, header `X-LPR-Token` rotation, and 1-char OCR fleet autocorrection. The cloud webhook responds in ~15ms while dispatching async **Reception WhatsApp (individual or `@g.us` group)** alerts for fleet arrears, GPS/SORN violations, DVLA/MOT issues, `Pre-Delivery` gaps, **Workshop Debtor Watchlist** promises, and rate-limited async Level B external visitor GOV.UK lookups.
+### Case Study 8: Real-Time Multi-Site Edge IoT ANPR Gatekeeper (Hikvision ISAPI `alertStream`)
+* **Action:** Built a lightweight Windows background daemon ([`lpr_bridge.py`](https://github.com/tmuniz570/enterprise-fleet-management-showcase)) streaming real-time XML plate events from Hikvision DeepinView ANPR cameras (`<NVR_LAN_IP>` Virtual Host) with system tray status, persistent 500-event offline FIFO buffering, explicit `X-LPR-Location` branch tagging (`camera_location` with zero implicit site fallback), dynamic UK age-code validation, 2s `BurstAggregator`, header `X-LPR-Token` rotation, and 1-char OCR fleet autocorrection. The cloud webhook responds in ~15ms while dispatching async per-branch **Reception WhatsApp (individual or `@g.us` group)** alerts for fleet arrears, GPS/SORN violations, DVLA/MOT issues, `Pre-Delivery` gaps, **Workshop Debtor Watchlist** promises, and rate-limited async Level B external visitor GOV.UK lookups.
 
 ```mermaid
 sequenceDiagram
