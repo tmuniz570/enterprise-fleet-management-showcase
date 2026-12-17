@@ -3,14 +3,14 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.13)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.14)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.1_(13_Blueprints)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_%2F_16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Security](https://img.shields.io/badge/Security-UK_GDPR_%7C_eIDAS_%7C_AES--256-0A3161?style=for-the-badge)](#)
-[![Tests](https://img.shields.io/badge/Tests-82_Suites_Passed-22C55E?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/Tests-83_Suites_Passed-22C55E?style=for-the-badge)](#)
 
 <br/>
 
@@ -28,7 +28,7 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.13`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.14`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
@@ -39,8 +39,8 @@ This platform is a **production-hardened Enterprise Resource Planning (ERP) & Fi
 | **Multi-Site Edge IoT ANPR** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, explicit `X-LPR-Location` multi-branch tagging (zero implicit fallback), **per-branch bridge heartbeats (`online`/`stale`/`offline`)**, **External Yard Muted Plates (`LprMutedPlate`)** + **WhatsApp Group (`@g.us`)** triage |
 | **Autonomous AI & Vision OCR** | **13 Tools + SQL + `responseSchema` OCR** | Google Gemini Flash/Pro REST (`x-goog-api-key` headers), top-level PG `READ ONLY` + `5000ms` SQL sandbox, **`responseSchema` Structured Output PCN & Insurance OCR** (`plate + offence date` matching), budget caps & PII scrubbing |
 | **Automated Ops & Reporting** | **13 Daily Jobs (`00:30–09:00` UK)** | `00:30` **Overdue Report**, `00:35` **Daily Closing Sheet**, and `00:40` **Workshop Watchlist (`fpdf2`) A4 PDFs** via Evolution media API, `@g.us` groups, post-restart Baileys readiness watchdog (`10s–45s`), & Store Settings console |
-| **Security, 2FA & GDPR** | **Enforced TOTP 2FA & AES-256 DR** | Pure-Python RFC 6238 TOTP 2FA (single-use anti-replay + QR SVG + 2FA reset), Zero-Secrets CI gate, XXE rejection, `sanitizeUrl`/XSS guards, full DSAR & Art. 17 anonymization (telemetry/claims/chat/docs), `.zip.enc` DR |
-| **Automated Quality Gate** | **82 Parallel Suites (~60s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py --fresh-db`) + **GitHub Actions CI** (`node --check` + isolated suites) with mocked external gateways |
+| **Security, 2FA & Zero-Trust DR** | **Enforced TOTP 2FA & E2EE Offsite DR** | Pure-Python RFC 6238 TOTP 2FA + QR SVG, Zero-Secrets CI gate, DSAR & Art. 17 anonymization, **append-only `--db-only` AES-256-CBC PBKDF2 dumps + `rclone crypt` E2EE uploads + 30d Versioning/Soft Delete + monthly DR restore drill (`verify_backup_restore.py`) + GCP Secret Manager vault** |
+| **Automated Quality Gate** | **83 Parallel Suites (~63s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py --fresh-db`) + **GitHub Actions CI** (`node --check` + isolated suites) with mocked external gateways |
 
 ---
 
