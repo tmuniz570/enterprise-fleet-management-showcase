@@ -83,7 +83,7 @@ flowchart TD
         D1["GOV.UK DVLA VES + OAuth2 DVSA MOT History"]
         D2["Rewire GPSLive REST v1 Telematics"]
         D3["Evolution API v2 + Redis (Groups @g.us, PDF Media & Anti-Ban)"]
-        D4["OpenSSL AES-256-CBC PBKDF2 (.zip.enc) -> GCS 30-Day Vault"]
+        D4["Zero-Trust DR: AES-256 DB + rclone crypt -> Append-Only GCS & Secret Manager"]
     end
 
     A3 --> A1 --> B1
@@ -142,7 +142,7 @@ sequenceDiagram
   1. **Fail-Closed Runtime, Session Revocation & Zero-Secrets CI Hygiene**: Enforced fail-closed startup/auth guards for production secrets (`SECRET_KEY`, `CRON_SECRET_KEY`, `LPR_WEBHOOK_TOKEN`), eliminated all static fallback keys and hardcoded test credentials (verified by an automated secret-hygiene CI test), bound session tokens to `password_hash` (`User.get_session_token()`) to immediately revoke other devices on password change, auto-enabled `Secure` cookies behind Gunicorn, enforced global HTTP `Content-Security-Policy`, gated `/api/jobs/*` & `/logout` to `POST`, enforced anti-SSRF URL validation, and self-hosted `browser-image-compression.js`.
   2. **2FA Remote Signing & Zero-Trust Media Vault (`/static/uploads/*`)**: Added rate-limited phone last-4-digits verification (`POST /assinar/<token>`, `POST /assinar/<token>/verificar`, zero PII rendered before 2FA), authenticated official signatory images (embedded as inline Data URIs post-2FA), and replaced a legacy denylist with a **Finance-only proof allowlist** on `/static/uploads/*` for non-rental users. Uploads undergo positive magic-byte checks (`.jfif` included), **stream-stripped 32 MB PDF active-content scanning** (`stream ... endstream` payloads stripped cleanly to eliminate false positives on legitimate multi-page scans while strictly blocking `/js `, `/aa`, `/richmedia`, `/JavaScript`, `/Launch`, HTML/SVG), strict Pillow re-encoding with zero raw fallback in production, and 100% EN-GB security diagnostics (`[UPLOAD_BLOCKED]`).
   3. **UK GDPR Data Subject Rights, PECR Opt-Out & 730-Day Retention**: Added Admin **DSAR JSON Export** (including watchlist, contract attachments, forensic signing metadata, and phone-matched WhatsApp logs) and **HMRC-safe Anonymization** (blocks with `409` if contracts are still open, deletes unshared KYC files from disk, redacts WhatsApp/AuditLog/Claim/Watchlist/IP records while preserving HMRC accounting invoices), 730-day `AuditLog` pruning alongside 30-day LPR/AI and 180-day WhatsApp purges, and `"Reply STOP..."` opt-out (`opt_out_marketing`) on `Sold`-bike MOT reminders.
-  4. **OpenSSL AES-256-CBC PBKDF2 Encrypted Backups (`backup.py` / `restore.py`)**: Isolated PostgreSQL credentials cleanly in `PGPASSWORD` child process environments (never CLI `argv`), excluded `.env*` and private keys from archives, encrypted nightly snapshots using OpenSSL `aes-256-cbc` (`-pbkdf2 -iter 200000`) into `.zip.enc` replicated 30 days to Google Cloud Storage, added Zip-Slip/symlink validation in `restore.py`, and wired instant WhatsApp failure alerts (`SYSTEM_BACKUP_FAILED`).
+  4. **Zero-Trust OpenSSL AES-256 DB + `rclone crypt` DR (`backup.py` / `restore.py`)**: Isolated PostgreSQL credentials cleanly in `PGPASSWORD` child process environments (never CLI `argv`), excluded `.env*` and private keys from archives, encrypted nightly `--db-only` dumps with OpenSSL `aes-256-cbc` (`-pbkdf2 -iter 200000`) to an append-only GCS `db/` prefix (`objectCreator` only on VM, 30d Lifecycle expiry), incrementally encrypted & synced uploads via **`rclone crypt` E2EE** (`uploads_enc/` with 30d Versioning/Soft Delete & UK GDPR `NoncurrentVersion` purge), stored vault keys exclusively in Owner-only **GCP Secret Manager**, automated monthly restore verification (`scripts/verify_backup_restore.py`) + turnkey DR recovery (`scripts/restore_dr.sh`), added Zip-Slip/symlink validation in `restore.py`, and wired both WhatsApp failure alerts (`SYSTEM_BACKUP_FAILED`) and an external **25h GCP Cloud Monitoring PromQL** absence email alert.
 * **Result:** Full end-to-end cryptographic protection from live user sessions down to offsite GCS disaster recovery snapshots, validated by dedicated security and GDPR test suites.
 
 ---
@@ -162,7 +162,7 @@ sequenceDiagram
 * **Situation:** Running multiple **Gunicorn `gthread` worker processes** alongside Linux cron triggers means autonomous billing (`01:00 AM`), nightly PDF reporting (`00:30 AM`), and WhatsApp collections (`08:00`–`09:00 AM`) risk concurrent execution, socket saturation, or Evolution API `429 rate-overlimit` errors on live group fetches.
 * **Task:** Guarantee exactly-once daily execution, zero duplicate WhatsApp dispatches, reliable `00:30 AM` segregated PDF delivery, WhatsApp Group (`@g.us`) routing for yard alerts, and a Store Settings single-source console.
 * **Action:** Built a **Three-Tier Concurrency, Reporting & Group Delivery Shield**:
-  1. **POSIX Advisory File Locks (`fcntl.flock`)**: Ensures only one Gunicorn worker starts the background scheduler daemon (`12` daily London-timezone jobs).
+  1. **POSIX Advisory File Locks (`fcntl.flock`)**: Ensures only one Gunicorn worker starts the background scheduler daemon (`13` daily London-timezone jobs, including `00:35` Daily Closing Sheet & `00:40` Workshop Watchlist PDFs).
   2. **Atomic SQL Execution Locks (`JobExecutionLock`)**: Conditional `UPDATE ... WHERE last_run_date != :today` guarantees idempotency across Gunicorn and Linux cron.
   3. **Daily `00:30 AM` Overdue Report PDF (`fpdf2`) & Cache-First `@g.us` Groups**: Generates an in-memory segregated A4 PDF (`overdue_report_service.py`: `Active Arrears` vs `Paused & Silenced Arrears`) dispatched via `/message/sendMedia/` (or a `£0.00` confirmation text on zero arrears); supports `@g.us` Group JIDs discovered via cache-first `POST /chat/findChats/{instance}` (bypassing Baileys `429` group-metadata timeouts); commits a two-phase `DISPATCHING` reservation and decoupled dict queues (`_execute_whatsapp_dispatch_queue`) preventing `DetachedInstanceError`; withholds fine reference numbers from customer chat; and surfaces all Store Settings targets in a chronological (`00:30`–`09:00`) operations UI with one-click test chips and `👥 Group` log badges.
 
@@ -225,14 +225,14 @@ sequenceDiagram
 
 ---
 
-### Case Study 10: Modularization (13 Blueprints, 10 Services) & Multi-Tenant White-Label Docker SaaS
-* **Action:** Refactored a legacy monolith into **13 cohesive Flask Blueprints** and **10 pure service modules** (including `totp_service.py` & `fpdf2` PDF reporting), added database-backed `TenantSettings` + `Company` white-label configuration (`@require_feature` toggles, dynamic PWA `/manifest.json`, Root Admin asset uploads validated by Pillow), and packaged an isolated container stack (`Dockerfile` with `openssl` + `pg_dump`, `docker-compose.yml` with optional Caddy 2 auto-HTTPS & Evolution API profiles, and CLI tenant provisioning).
+### Case Study 10: Modularization (13 Blueprints, 11 Services) & Multi-Tenant White-Label Docker SaaS
+* **Action:** Refactored a legacy monolith into **13 cohesive Flask Blueprints** and **11 pure service modules** (including `totp_service.py` & `fpdf2` PDF reporting), added database-backed `TenantSettings` + `Company` white-label configuration (`@require_feature` toggles, dynamic PWA `/manifest.json`, Root Admin asset uploads validated by Pillow), and packaged an isolated container stack (`Dockerfile` with `openssl` + `pg_dump`, `docker-compose.yml` with optional Caddy 2 auto-HTTPS & Evolution API profiles, and CLI tenant provisioning).
 
 ---
 
 ## 🧪 3. Deterministic Testing & Zero-Downtime CI/CD
 
-- **81 Automated Test Suites (via `run_tests.py`)**: Clones local SQLite atomically (`src.backup(dst)`) into an ephemeral DB + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification**.
+- **83 Automated Test Suites (via `run_tests.py` & GitHub Actions CI `--fresh-db`)**: Clones local SQLite atomically (`src.backup(dst)`) or initializes clean empty DBs (`--fresh-db`) per parallel worker + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification**.
 - **Git Hook CI/CD**: Pushing to the production bare Git repository triggers a `post-receive` deployment script updating `/var/www/ffmotors` and cleanly restarting `systemd` + Gunicorn (`gthread`).
 
 ---
@@ -241,7 +241,7 @@ sequenceDiagram
 
 | Category | Stack |
 | :--- | :--- |
-| **Backend & Architecture** | Python 3.10+, Flask 3.1 (13 Blueprints, 10 Services), SQLAlchemy 2.0 (24 Tables), Flask-Login, Gunicorn (`gthread`), APScheduler, POSIX `fcntl`, `fpdf2` |
+| **Backend & Architecture** | Python 3.10+, Flask 3.1 (13 Blueprints, 11 Services), SQLAlchemy 2.0 (25 Tables), Flask-Login, Gunicorn (`gthread`), APScheduler, POSIX `fcntl`, `fpdf2` |
 | **Database & Caching** | PostgreSQL 14 / 16 (`pool_size=4, max_overflow=4`, 30+ Composite B-Tree Indexes, Weekly `VACUUM ANALYZE`), Request + 60s TTL Caching |
 | **AI & Document Vision** | Google Gemini Flash/Pro REST API (13 Domain Tools, Isolated PG `READ ONLY` Text-to-SQL Sandbox, PCN Fine & Insurance Vision OCR + Plate Cross-Check, PII Scrubbing) |
 | **Cloud, Edge & DevOps** | GCP Compute Engine (Ubuntu 22.04 LTS), Google Cloud Storage (30d DR), Nginx HTTP/2 + Gzip + WAF, Cloudflare TLS 1.3, Linux UFW, Docker Compose, Caddy 2 |
