@@ -3,14 +3,14 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.12)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.13)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.1_(13_Blueprints)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_%2F_16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Security](https://img.shields.io/badge/Security-UK_GDPR_%7C_eIDAS_%7C_AES--256-0A3161?style=for-the-badge)](#)
-[![Tests](https://img.shields.io/badge/Tests-81_Suites_Passed-22C55E?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/Tests-82_Suites_Passed-22C55E?style=for-the-badge)](#)
 
 <br/>
 
@@ -28,19 +28,19 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.12`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.13`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
 | **Live Commercial Fleet** | **185+ Active Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade`, `Scrap` (`is_scrap=True` excluded from tracker deficits) & idempotent GOV.UK sync (`dvla_v5c_alert_ack_date` persistence) |
 | **Cloud GPS Telematics** | **300+ Trackers Audited + Fleet Map** | Rewire GPSLive REST v1, native OSM Fleet Live Map (`/trackers`), unified payoff parity, 1-step atomic Quick Swap, **moving SORN / Expired MOT / Untaxed Road Tax alerts**, 12V diagnostics, 120m Yard Geofences & Recovery Watch |
-| **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **30+ composite B-Tree indexes**, row-level `with_for_update` locks, non-blocking OCR/telemetry DB sessions, capped pagination, lock-free migrations |
+| **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **30+ composite B-Tree indexes**, row-level `with_for_update` locks, **`pg_advisory_lock` boot migration guard**, non-blocking OCR/telemetry DB sessions, capped pagination, lock-free reads |
 | **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, priority Dashboard layout (LPR + Action Required & Notices in left primary column & mobile top via `display: contents`, compact-by-default sections, `@container` inspections), `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` upload pipeline (local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
-| **Multi-Site Edge IoT ANPR** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, explicit `X-LPR-Location` multi-branch tagging (zero implicit fallback), **External Yard Muted Plates (`LprMutedPlate`)** + **WhatsApp Group (`@g.us`)** reception triage |
+| **Multi-Site Edge IoT ANPR** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, explicit `X-LPR-Location` multi-branch tagging (zero implicit fallback), **per-branch bridge heartbeats (`online`/`stale`/`offline`)**, **External Yard Muted Plates (`LprMutedPlate`)** + **WhatsApp Group (`@g.us`)** triage |
 | **Autonomous AI & Vision OCR** | **13 Tools + SQL + `responseSchema` OCR** | Google Gemini Flash/Pro REST (`x-goog-api-key` headers), top-level PG `READ ONLY` + `5000ms` SQL sandbox, **`responseSchema` Structured Output PCN & Insurance OCR** (`plate + offence date` matching), budget caps & PII scrubbing |
 | **Automated Ops & Reporting** | **13 Daily Jobs (`00:30–09:00` UK)** | `00:30` **Overdue Report**, `00:35` **Daily Closing Sheet**, and `00:40` **Workshop Watchlist (`fpdf2`) A4 PDFs** via Evolution media API, `@g.us` groups, post-restart Baileys readiness watchdog (`10s–45s`), & Store Settings console |
 | **Security, 2FA & GDPR** | **Enforced TOTP 2FA & AES-256 DR** | Pure-Python RFC 6238 TOTP 2FA (single-use anti-replay + QR SVG + 2FA reset), Zero-Secrets CI gate, XXE rejection, `sanitizeUrl`/XSS guards, full DSAR & Art. 17 anonymization (telemetry/claims/chat/docs), `.zip.enc` DR |
-| **Automated Quality Gate** | **81 Parallel Suites (~62s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py`) with mocked external gateways (zero token cost in CI) |
+| **Automated Quality Gate** | **82 Parallel Suites (~60s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py --fresh-db`) + **GitHub Actions CI** (`node --check` + isolated suites) with mocked external gateways |
 
 ---
 
