@@ -3,14 +3,14 @@
 
 <div align="center">
 
-[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.14)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/Status-Live_UK_Production_(v1.22.15)-10B981?style=for-the-badge&logo=statuspage&logoColor=white)](#)
 [![Cloud](https://img.shields.io/badge/GCP-Compute_Engine_%26_GCS-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#)
 [![AI Engine](https://img.shields.io/badge/AI_Copilot-Google_Gemini_Flash%2FPro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
 [![Flask](https://img.shields.io/badge/Flask-3.1_(13_Blueprints)-000000?style=for-the-badge&logo=flask&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14_%2F_16-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 [![Security](https://img.shields.io/badge/Security-UK_GDPR_%7C_eIDAS_%7C_AES--256-0A3161?style=for-the-badge)](#)
-[![Tests](https://img.shields.io/badge/Tests-83_Suites_Passed-22C55E?style=for-the-badge)](#)
+[![Tests](https://img.shields.io/badge/Tests-84_Suites_Passed-22C55E?style=for-the-badge)](#)
 
 <br/>
 
@@ -28,19 +28,19 @@ Commercial motorcycle rental and rent-to-buy dealerships in the United Kingdom o
 
 This platform is a **production-hardened Enterprise Resource Planning (ERP) & FinTech Operational System** engineered from scratch in **Python (Flask 3.1)** and **PostgreSQL 14**, deployed on **Google Cloud Platform (GCP)** behind hardened **Nginx HTTP/2** edge proxies, integrated with **Edge IoT ANPR cameras** and **GPS fleet telematics**, and augmented by a zero-trust **Google Gemini AI Copilot** (`READ ONLY` PostgreSQL Text-to-SQL + Multimodal OCR).
 
-### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.14`)
+### 📊 Verified Production Scale & Engineering Benchmarks (`v1.22.15`)
 
 | Engineering Dimension | Production Benchmark | Key Architectural Mechanism |
 | :--- | :--- | :--- |
-| **Live Commercial Fleet** | **185+ Active Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`) + `SORN`, `In Trade`, `Scrap` (`is_scrap=True` excluded from tracker deficits) & idempotent GOV.UK sync (`dvla_v5c_alert_ack_date` persistence) |
+| **Live Commercial Fleet** | **210+ Tracked Production Motorcycles** | End-to-end state machine (`Available`, `Rented`, `Financed`, `Maintenance`, `Pound`, `Sold`), **multi-branch stock/inspection/LPR tracking** (`B66 3EW` / `B12 0DF` / `B66 4AX`, decoupled from Legal Entity), `SORN`, `In Trade`, `Scrap` (`is_scrap=True` excluded from tracker deficits) & idempotent GOV.UK sync (`dvla_v5c_alert_ack_date` persistence) |
 | **Cloud GPS Telematics** | **300+ Trackers Audited + Fleet Map** | Rewire GPSLive REST v1, native OSM Fleet Live Map (`/trackers`), unified payoff parity, 1-step atomic Quick Swap, **moving SORN / Expired MOT / Untaxed Road Tax alerts**, 12V diagnostics, 120m Yard Geofences & Recovery Watch |
 | **SQL & Concurrency** | **~3.9ms Internal Latency / Zero N+1** | Batch preloading (-83% queries on `/api/contratos`, -47% on Dashboard), **30+ composite B-Tree indexes**, row-level `with_for_update` locks, **`pg_advisory_lock` boot migration guard**, non-blocking OCR/telemetry DB sessions, capped pagination, lock-free reads |
-| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Safari/HEIC `1600px`** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, priority Dashboard layout (LPR + Action Required & Notices in left primary column & mobile top via `display: contents`, compact-by-default sections, `@container` inspections), `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` upload pipeline (local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
-| **Multi-Site Edge IoT ANPR** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, explicit `X-LPR-Location` multi-branch tagging (zero implicit fallback), **per-branch bridge heartbeats (`online`/`stale`/`offline`)**, **External Yard Muted Plates (`LprMutedPlate`)** + **WhatsApp Group (`@g.us`)** triage |
+| **Modern iPhone PWA & Edge** | **-69.3% Bandwidth & Modular Deferred JS** | `viewport-fit=cover`, `@media (pointer: coarse)` 44px targets, priority Dashboard layout (`display: contents`, compact-by-default sections), **4-module split of contract details JS (`defer` + `fetchpriority` + lazy `signature_pad`)**, `@container` stacked cards + `.ff-mobile-sort-bar`, Safari/HEIC-safe `1600px` `alwaysKeepResolution` upload pipeline (local `libURL`) + `< 300 KB` server WebP, Nginx HTTP/2 + Gzip, 906 KB lazy PDF |
+| **Multi-Site Edge IoT ANPR** | **<15ms Streaming Webhook** | Hikvision ISAPI `alertStream` Windows tray daemon, offline 500-item FIFO queue, explicit `X-LPR-Location` multi-branch tagging & **real-time branch stock tracking** (ignoring >15m offline replays + 1-tap GPS geofence detection in inspections), **per-branch bridge heartbeats (`online`/`stale`/`offline`)**, **External Yard Muted Plates (`LprMutedPlate`)** + **WhatsApp Group (`@g.us`)** triage |
 | **Autonomous AI & Vision OCR** | **13 Tools + SQL + `responseSchema` OCR** | Google Gemini Flash/Pro REST (`x-goog-api-key` headers), top-level PG `READ ONLY` + `5000ms` SQL sandbox, **`responseSchema` Structured Output PCN & Insurance OCR** (`plate + offence date` matching), budget caps & PII scrubbing |
 | **Automated Ops & Reporting** | **13 Daily Jobs (`00:30–09:00` UK)** | `00:30` **Overdue Report**, `00:35` **Daily Closing Sheet**, and `00:40` **Workshop Watchlist (`fpdf2`) A4 PDFs** via Evolution media API, `@g.us` groups, post-restart Baileys readiness watchdog (`10s–45s`), & Store Settings console |
-| **Security, 2FA & Zero-Trust DR** | **Enforced TOTP 2FA & E2EE Offsite DR** | Pure-Python RFC 6238 TOTP 2FA + QR SVG, Zero-Secrets CI gate, DSAR & Art. 17 anonymization, **append-only `--db-only` AES-256-CBC PBKDF2 dumps + `rclone crypt` E2EE uploads + 30d Versioning/Soft Delete + monthly DR restore drill (`verify_backup_restore.py`) + GCP Secret Manager vault** |
-| **Automated Quality Gate** | **83 Parallel Suites (~63s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py --fresh-db`) + **GitHub Actions CI** (`node --check` + isolated suites) with mocked external gateways |
+| **Security, 2FA & Zero-Trust DR** | **Enforced TOTP 2FA & Verified E2EE DR** | Pure-Python RFC 6238 TOTP 2FA + QR SVG, Zero-Secrets CI gate, DSAR & Art. 17 anonymization, `logrotate` + `journald` caps + GCP HTTPS Uptime Check, **append-only `--db-only` AES-256-CBC PBKDF2 (`--no-owner`) dumps + `rclone crypt` E2EE uploads + 30d Versioning/Soft Delete + real verified DR drill on disposable Ubuntu 22.04 VM (`3,276` uploads + PG restore + `HTTP 200`)** |
+| **Automated Quality Gate** | **84 Parallel Suites (~50s / Zero Spend)** | 4-worker parallel ephemeral SQLite DB & upload sandboxes (`run_tests.py --fresh-db`) + **GitHub Actions CI (`@v7` / Node 24)** (`node --check` + isolated suites) with mocked external gateways |
 
 ---
 
@@ -232,7 +232,7 @@ sequenceDiagram
 
 ## 🧪 3. Deterministic Testing & Zero-Downtime CI/CD
 
-- **83 Automated Test Suites (via `run_tests.py` & GitHub Actions CI `--fresh-db`)**: Clones local SQLite atomically (`src.backup(dst)`) or initializes clean empty DBs (`--fresh-db`) per parallel worker + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification**.
+- **84 Automated Test Suites (via `run_tests.py` & GitHub Actions CI `@v7` `--fresh-db`)**: Clones local SQLite atomically (`src.backup(dst)`) or initializes clean empty DBs (`--fresh-db`) per parallel worker + temp uploads folder so tests never touch dev data, and mocks external Gemini, GOV.UK, Rewire, and Evolution gateways for fast **zero-token verification**.
 - **Git Hook CI/CD**: Pushing to the production bare Git repository triggers a `post-receive` deployment script updating `/var/www/ffmotors` and cleanly restarting `systemd` + Gunicorn (`gthread`).
 
 ---
@@ -247,7 +247,7 @@ sequenceDiagram
 | **Cloud, Edge & DevOps** | GCP Compute Engine (Ubuntu 22.04 LTS), Google Cloud Storage (30d DR), Nginx HTTP/2 + Gzip + WAF, Cloudflare TLS 1.3, Linux UFW, Docker Compose, Caddy 2 |
 | **Integrations & IoT** | GOV.UK DVLA VES & OAuth2 DVSA MOT History, Rewire GPSLive REST v1, Hikvision ISAPI ANPR Daemon (`PyInstaller` + `pystray`), Evolution API v2 + Redis (Groups `@g.us`, Media PDF & `findChats` cache) |
 | **Security & UK Compliance** | OpenSSL AES-256-CBC PBKDF2 + `PGPASSWORD` env DR, Zero-Secrets CI Gate, Password-Bound Session Revocation, Stream-Stripped 32 MB PDF Scan, 2FA Remote e-Signing (ECA 2000 / eIDAS), UK GDPR (DSAR Export, HMRC-Safe Anonymization, 30d/180d/730d Purges) & UK PECR |
-| **Frontend & PWA** | Vanilla ES6+ JS (`app_shared.js`, `dashboard.js`, `pcn_scanner.js`), Modern CSS (`@container` Stacked Cards + `.ff-mobile-sort-bar`, `@property` Scroll-Fade Tabs, `pointer: coarse` 44px Touch, `viewport-fit=cover`, `dashboard.css`, `trackers.css`), 906 KB Lazy `html2pdf`, Safari/HEIC-safe `1600px` Compression, `signature_pad`, Dynamic PWA Manifest |
+| **Frontend & PWA** | Vanilla ES6+ JS (`app_shared.js`, `dashboard.js`, `pcn_scanner.js`, 4-module deferred `detalhe_contrato`), Modern CSS (`@container` Stacked Cards + `.ff-mobile-sort-bar`, `@property` Scroll-Fade Tabs, `pointer: coarse` 44px Touch, `viewport-fit=cover`, `dashboard.css`, `trackers.css`), 906 KB Lazy `html2pdf` & Lazy `signature_pad`, Safari/HEIC-safe `1600px` Compression, Dynamic PWA Manifest |
 
 ---
 
